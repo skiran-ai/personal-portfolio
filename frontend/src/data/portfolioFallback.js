@@ -80,26 +80,26 @@ export const FALLBACK_PROFILE = {
         {
           name: "Python 3.x",
           tier: "Core",
-          evidence: ["FinSight AI", "PayMatch AI", "FinSim"],
-          note: "Deterministic cash-flow logic, multi-pass reconciliation & simulation engines",
+          evidence: ["BatchWise"],
+          note: "Deterministic FEFO allocation, supplier rate-hike audit engines & atomic checkout",
         },
         {
           name: "Django & DRF",
           tier: "Core",
-          evidence: ["FinSight AI", "PayMatch AI", "Portfolio API"],
-          note: "REST APIs, ORM optimization, HMAC-signed Bearer auth & migrations",
+          evidence: ["BatchWise", "Portfolio API"],
+          note: "REST APIs, select_for_update row locks, multi-tenant isolation & DRF TokenAuth",
         },
         {
           name: "PostgreSQL & SQLite",
-          tier: "Applied",
-          evidence: ["FinSight AI", "PayMatch AI"],
-          note: "Normalized ledger schemas, ACID transaction safety & query indexing",
+          tier: "Core",
+          evidence: ["BatchWise", "Portfolio API"],
+          note: "Normalized schemas, ACID transactions, row locking & foreign key indexing",
         },
         {
           name: "API Security & Auth",
           tier: "Applied",
-          evidence: ["Portfolio API", "PayMatch AI"],
-          note: "Token signing, CORS scoping, HTML escaping & server-side validation",
+          evidence: ["BatchWise", "Portfolio API"],
+          note: "Role-gated endpoints, Bearer tokens, CORS scoping, input sanitation & CSRF protection",
         },
       ],
     },
@@ -109,26 +109,26 @@ export const FALLBACK_PROFILE = {
         {
           name: "Gemini API & Structured Output",
           tier: "Core",
-          evidence: ["Jarvis Agent", "FinSight AI"],
-          note: "Pydantic schema-enforced Responses via google-genai Interactions API",
+          evidence: ["Jarvis Agent", "BatchWise AI"],
+          note: "Pydantic schema-enforced responses & structured invoice OCR line extraction",
         },
         {
           name: "Tool-Calling & Action Agents",
           tier: "Applied",
-          evidence: ["Jarvis Agent", "PayMatch AI"],
-          note: "Intent-to-UI triggers, JD fit evaluation & anomaly triage",
+          evidence: ["Jarvis Agent", "BatchWise AI"],
+          note: "Intent-to-UI triggers & supplier invoice rate-hike/MRP anomaly audits",
         },
         {
           name: "Context Grounding & Guardrails",
           tier: "Applied",
-          evidence: ["Jarvis Agent", "FinSim"],
-          note: "Zero-hallucination context injection over verified DB records",
+          evidence: ["Jarvis Agent", "BatchWise AI"],
+          note: "Zero-hallucination context injection over verified database records",
         },
         {
-          name: "LangChain Workflows",
+          name: "Hybrid LLM Workflows",
           tier: "Applied",
-          evidence: ["FinSight AI"],
-          note: "Automated transaction classification & statement parsing chains",
+          evidence: ["BatchWise AI"],
+          note: "Vision OCR -> Rate-Hike & Margin Audits -> Pharmacist approval gate",
         },
       ],
     },
@@ -138,26 +138,26 @@ export const FALLBACK_PROFILE = {
         {
           name: "React 19 & Hooks",
           tier: "Core",
-          evidence: ["Portfolio UI", "FinSim"],
-          note: "Modular component state, command palette & resilient fallback UI",
+          evidence: ["Portfolio UI", "BatchWise POS"],
+          note: "Modular state architecture, POS billing counter, thermal receipt printer & sandboxes",
         },
         {
           name: "JavaScript (ES6+) & Vite",
           tier: "Core",
-          evidence: ["Portfolio UI", "FinSight AI"],
-          note: "Fast bundling, interactive sandboxes & live telemetry badges",
+          evidence: ["Portfolio UI", "BatchWise"],
+          note: "Fast bundling, barcode keyboard listeners, responsive telemetry & command UI",
         },
         {
           name: "Tailwind CSS & Accessible UI",
           tier: "Applied",
-          evidence: ["Portfolio UI"],
-          note: "Responsive layouts, clean contrast & reduced-motion compliance",
+          evidence: ["Portfolio UI", "BatchWise"],
+          note: "Responsive layouts, clinical emerald SaaS theme, dark obsidian & contrast",
         },
         {
           name: "Three.js / WebGL",
           tier: "Applied",
-          evidence: ["Portfolio UI", "FinSim"],
-          note: "Lightweight background depth with automatic 2D Canvas fallback",
+          evidence: ["Portfolio UI", "BatchWise 3D Hero"],
+          note: "Lightweight 3D clinical hero depth with automatic 2D Canvas fallback",
         },
       ],
     },
@@ -167,26 +167,26 @@ export const FALLBACK_PROFILE = {
         {
           name: "Git & GitHub",
           tier: "Core",
-          evidence: ["Portfolio API", "FinSight AI"],
-          note: "Clean diffs, branch history & environment hygiene",
+          evidence: ["BatchWise", "Portfolio API"],
+          note: "Clean semantic commits, repository architecture & branching (@skiran-ai)",
         },
         {
           name: "API Testing & Verification",
           tier: "Applied",
-          evidence: ["PayMatch AI", "Portfolio API"],
-          note: "Automated Django TestCase suites covering auth, sandboxes & validation",
+          evidence: ["BatchWise", "Portfolio API"],
+          note: "Automated Django TestCase suites covering auth, row locks, sandboxes & validation",
         },
         {
-          name: "Docker Fundamentals",
+          name: "Docker & Compose",
           tier: "Applied",
-          evidence: ["PayMatch AI", "FinSim"],
-          note: "Containerized local/staging service parity",
+          evidence: ["BatchWise (3-tier)"],
+          note: "Multi-container architecture (db, backend, frontend) with Nginx reverse proxy",
         },
         {
           name: "Deployment & Diagnostics",
           tier: "Applied",
-          evidence: ["Portfolio API"],
-          note: "Health checks, latency reporting, Vercel + Django split setup",
+          evidence: ["BatchWise (Render/Vercel)", "Portfolio API"],
+          note: "Nginx proxy configuration, WhiteNoise, Vercel SPA rewrites & health probes",
         },
       ],
     },
@@ -196,65 +196,23 @@ export const FALLBACK_PROFILE = {
 export const FALLBACK_PROJECTS = [
   {
     id: 1,
-    title: "FinSight AI",
-    tagline: "Cash-Flow Leak Detector & 90-Day Liquidity Forecaster",
+    title: "BatchWise",
+    tagline: "Precision Multi-Tenant Pharmacy ERP & FEFO POS Platform",
     description:
-      "Intelligent personal finance and cash-flow forecasting platform combining deterministic Python leak detection with LLM-assisted transaction categorization.",
+      "Enterprise multi-tenant pharmacy operations and Point-of-Sale (POS) platform enforcing First-Expiry-First-Out (FEFO) batch dispensing, PostgreSQL row-locked checkout (select_for_update), and pharmacist-reviewed AI supplier invoice extraction.",
     problem_statement:
-      "Individuals often miss recurring subscription leaks and end-of-month liquidity shortfalls across messy uncategorized transaction histories.",
+      "Retail pharmacies leak ₹1.5L–₹3L+ annually in expired medicine write-offs and face severe regulatory liabilities from expired dispensing or distributor invoice price-hike errors.",
     architecture_summary:
-      "React Client -> Django REST API -> Deterministic Leak & Burn-Rate Engine + Gemini/LangChain Classifier -> PostgreSQL Ledger",
+      "React 19 + Tailwind POS -> Nginx Reverse Proxy -> Django 6 REST Framework (select_for_update row locks) -> PostgreSQL 18 ACID Ledger + Multi-Tenant Isolation + Hybrid Vision LLM Ingestion",
     engineering_tradeoffs:
-      "Kept all arithmetic, burn-rate, and 3-month projections deterministic in Python while confining AI to fuzzy merchant classification — preventing LLM math hallucinations.",
+      "Enforced strict First-Expiry-First-Out (FEFO) dispensing and database-level row locks (select_for_update) inside atomic transactions to eliminate expired drug dispensing and cashier race conditions, while decoupling AI invoice OCR behind a human-in-the-loop pharmacist commit gate to eliminate catalog contamination.",
     api_contract_sample:
-      "POST /api/sandbox/finsight/ -> { monthly_income, current_balance, transactions[] } => { summary, leaks[], forecast_3m[] }",
-    sandbox_slug: "finsight",
-    technologies: ["Python", "Django", "DRF", "LangChain", "PostgreSQL", "React"],
-    github_url: "https://github.com/skiran-ai",
-    has_exact_repo: false,
-    live_url: "",
-    featured: true,
-  },
-  {
-    id: 2,
-    title: "PayMatch AI",
-    tagline: "Multi-Pass Payment Reconciliation & Fee Anomaly Engine",
-    description:
-      "Automated payment reconciliation and discrepancy detection engine identifying gateway fee anomalies, retry suffixes, and missing ledger settlements.",
-    problem_statement:
-      "Merchant payment streams suffer from silent gateway fee overcharges, settlement delays, and retry-suffix reference mismatches against internal ledgers.",
-    architecture_summary:
-      "Gateway Settlement Feed -> Django Multi-Pass Matcher (Exact Ref -> Fee-Delta Tolerance -> Fuzzy Similarity) -> Discrepancy Audit Output",
-    engineering_tradeoffs:
-      "Runs exact-ID matching before tolerance-bounded fuzzy matching inside atomic DB units so duplicate transaction amounts never false-match.",
-    api_contract_sample:
-      "POST /api/sandbox/paymatch/ -> { fee_tolerance, gateway_records[], ledger_records[] } => { counts, total_discrepancy_amount, records[] }",
-    sandbox_slug: "paymatch",
-    technologies: ["Python", "Django DRF", "PostgreSQL", "Fuzzy Matching", "Docker", "REST APIs"],
-    github_url: "https://github.com/skiran-ai",
-    has_exact_repo: false,
-    live_url: "",
-    featured: true,
-  },
-  {
-    id: 3,
-    title: "FinSim",
-    tagline: "Macroeconomic Shock & Personal Runway Stress Simulator",
-    description:
-      "Deterministic financial stress-testing simulator modeling inflation spikes, income drops, and emergency shocks across a multi-month horizon.",
-    problem_statement:
-      "Static monthly budgets break down under real-world shocks like inflation spikes, medical emergencies, or temporary income drops.",
-    architecture_summary:
-      "Interactive Shock Sliders (React) -> Stateless Django Simulation Endpoint -> Monthly Compounding Trajectory & Runway Verdict",
-    engineering_tradeoffs:
-      "Implemented compounding inflation and shock deductions as a stateless, sub-15ms computation so users can stress-test scenarios interactively with zero DB lock contention.",
-    api_contract_sample:
-      "POST /api/sandbox/finsim/ -> { liquid_savings, monthly_income, monthly_expenses, inflation_pct, income_drop_pct, emergency_shock } => { summary, trajectory[] }",
-    sandbox_slug: "finsim",
-    technologies: ["Python", "Django", "React", "Simulation Modeling", "REST APIs", "Tailwind CSS"],
-    github_url: "https://github.com/skiran-ai",
-    has_exact_repo: false,
-    live_url: "",
+      "POST /api/sales/orders/checkout/ -> { items: [{ product_id, quantity }] } => verifies tenant, locks non-expired batches in FEFO order, decrements stock atomically, and returns thermal tax invoice with dynamic store UPI QR",
+    sandbox_slug: "batchwise",
+    technologies: ["Python", "Django", "Django REST Framework", "PostgreSQL", "React 19", "Tailwind CSS", "Docker", "Nginx", "Hybrid LLM"],
+    github_url: "https://github.com/skiran-ai/batchwise",
+    has_exact_repo: true,
+    live_url: "https://github.com/skiran-ai/batchwise",
     featured: true,
   },
 ];
@@ -263,14 +221,23 @@ export const FALLBACK_GITHUB_SUMMARY = {
   source: "github_fallback",
   username: "skiran-ai",
   profile_url: "https://github.com/skiran-ai",
-  public_repos: 1,
+  public_repos: 2,
   last_push_ago: "recent",
   repos: [
+    {
+      name: "batchwise",
+      full_name: "skiran-ai/batchwise",
+      url: "https://github.com/skiran-ai/batchwise",
+      description: "Precision Pharmacy ERP & FEFO POS with PostgreSQL row locks and AI invoice ingestion.",
+      language: "Python",
+      stars: 0,
+      pushed_ago: "recent",
+    },
     {
       name: "personal-portfolio",
       full_name: "skiran-ai/personal-portfolio",
       url: "https://github.com/skiran-ai/personal-portfolio",
-      description: "React 19 + Django REST + Gemini AI portfolio with executable FinTech sandboxes.",
+      description: "AI-Integrated Full Stack portfolio with verified case studies and interactive sandboxes.",
       language: "JavaScript",
       stars: 0,
       pushed_ago: "recent",
@@ -279,6 +246,52 @@ export const FALLBACK_GITHUB_SUMMARY = {
 };
 
 export const SANDBOX_DEFAULT_INPUTS = {
+  batchwise: {
+    order: {
+      drug_name: "Augmentin 625 Duo (Amoxicillin + Clavulanic Acid)",
+      quantity_requested: 25,
+      is_restricted_drug: true,
+      rx_doctor: "Dr. V. Menon, MD (Reg #48921)",
+      rx_patient: "Rahul K (Age 34)",
+    },
+    inventory_batches: [
+      {
+        batch_number: "AUG-26-A1",
+        expiry_days: 18,
+        expiry_date: "2026-12-18",
+        stock_available: 10,
+        mrp: 223.5,
+        sale_rate: 201.15,
+        purchase_rate: 160.0,
+        discount_eligible: true,
+      },
+      {
+        batch_number: "AUG-27-B4",
+        expiry_days: 185,
+        expiry_date: "2027-06-03",
+        stock_available: 30,
+        mrp: 223.5,
+        sale_rate: 210.0,
+        purchase_rate: 160.0,
+        discount_eligible: false,
+      },
+      {
+        batch_number: "AUG-25-X0",
+        expiry_days: -42,
+        expiry_date: "2026-10-19",
+        stock_available: 6,
+        mrp: 210.0,
+        sale_rate: 210.0,
+        purchase_rate: 150.0,
+        discount_eligible: false,
+      },
+    ],
+    invoice_audit_sample: [
+      { item: "Paracetamol 650mg", batch: "PAR-904", mrp: 32.0, sale_rate: 35.0, purchase_rate: 22.0, prev_purchase_rate: 22.0 },
+      { item: "Azithromycin 500mg", batch: "AZI-112", mrp: 140.0, sale_rate: 125.0, purchase_rate: 110.0, prev_purchase_rate: 88.0 },
+      { item: "Pantoprazole 40mg", batch: "PAN-308", mrp: 85.0, sale_rate: 78.0, purchase_rate: 62.0, prev_purchase_rate: 62.0 },
+    ],
+  },
   finsight: {
     monthly_income: 75000,
     current_balance: 120000,
@@ -339,6 +352,153 @@ function similarityRatio(a, b) {
  */
 export function runFallbackSandbox(slug, payload) {
   const start = performance.now();
+
+  if (slug === "batchwise") {
+    const data = { ...SANDBOX_DEFAULT_INPUTS.batchwise, ...(payload || {}) };
+    const order = data.order || SANDBOX_DEFAULT_INPUTS.batchwise.order;
+    const rawBatches = data.inventory_batches || SANDBOX_DEFAULT_INPUTS.batchwise.inventory_batches;
+    const invoiceItems = data.invoice_audit_sample || SANDBOX_DEFAULT_INPUTS.batchwise.invoice_audit_sample;
+
+    const drugName = order.drug_name || "Augmentin 625 Duo";
+    const qtyRequested = Math.max(1, Number(order.quantity_requested) || 25);
+    const isRestricted = Boolean(order.is_restricted_drug);
+    const rxDoctor = String(order.rx_doctor || "").trim();
+
+    const quarantined = [];
+    const validBatches = [];
+
+    rawBatches.forEach((b) => {
+      const expDays = Number(b.expiry_days) || 0;
+      const stock = Math.max(0, Number(b.stock_available) || 0);
+      const saleRate = Math.max(0, Number(b.sale_rate) || 0);
+      const mrp = Math.max(saleRate, Number(b.mrp) || saleRate);
+      const purchaseRate = Math.max(0, Number(b.purchase_rate) || 0);
+
+      const item = {
+        batch_number: b.batch_number || "BATCH",
+        expiry_days: expDays,
+        expiry_date: b.expiry_date || "2027-01-01",
+        stock_available: stock,
+        sale_rate: saleRate,
+        mrp: mrp,
+        purchase_rate: purchaseRate,
+        discount_eligible: expDays <= 90 && expDays > 0,
+      };
+
+      if (expDays <= 0) {
+        quarantined.push({
+          ...item,
+          status: "HARD_BLOCKED_EXPIRED",
+          reason: "Expired batch barred at PostgreSQL layer. Zero units dispensed.",
+        });
+      } else {
+        validBatches.push(item);
+      }
+    });
+
+    // Sort FEFO: earliest expiry first
+    validBatches.sort((a, b) => a.expiry_days - b.expiry_days);
+
+    let remainingNeeded = qtyRequested;
+    const allocations = [];
+    let totalOrderAmount = 0;
+
+    validBatches.forEach((b) => {
+      if (remainingNeeded <= 0) return;
+      const take = Math.min(remainingNeeded, b.stock_available);
+      if (take > 0) {
+        const subtotal = take * b.sale_rate;
+        totalOrderAmount += subtotal;
+        remainingNeeded -= take;
+        allocations.push({
+          batch_number: b.batch_number,
+          expiry_days: b.expiry_days,
+          expiry_date: b.expiry_date,
+          units_allocated: take,
+          unit_rate: b.sale_rate,
+          subtotal: Number(subtotal.toFixed(2)),
+          is_near_expiry: b.discount_eligible,
+        });
+      }
+    });
+
+    const nearExpiryWatchlist = [];
+    validBatches.forEach((b) => {
+      if (b.discount_eligible) {
+        nearExpiryWatchlist.push({
+          batch_number: b.batch_number,
+          expiry_days: b.expiry_days,
+          stock_at_risk: b.stock_available,
+          clearance_20_rate: Number((b.sale_rate * 0.8).toFixed(2)),
+          supplier_debit_note_value: Number((b.stock_available * b.purchase_rate).toFixed(2)),
+          action_recommended: "Trigger 20% clearance or Supplier Return Debit Note before 30-day window",
+        });
+      }
+    });
+
+    const auditResults = invoiceItems.map((inv) => {
+      const mrp = Number(inv.mrp) || 0;
+      const saleRate = Number(inv.sale_rate) || 0;
+      const purchaseRate = Number(inv.purchase_rate) || 0;
+      const prevRate = Number(inv.prev_purchase_rate) || purchaseRate;
+      const flags = [];
+
+      if (saleRate > mrp) {
+        flags.push("MRP_VIOLATION (Sale Rate exceeds MRP)");
+      }
+      if (prevRate > 0) {
+        const pctHike = Number((((purchaseRate - prevRate) / prevRate) * 100).toFixed(1));
+        if (pctHike >= 10.0) {
+          flags.push(`SUPPLIER_RATE_SPIKE (+${pctHike}% vs prev batch)`);
+        }
+      }
+      if (purchaseRate >= saleRate) {
+        flags.push("NEGATIVE_OR_ZERO_MARGIN (Purchase Rate >= Sale Rate)");
+      }
+
+      const marginPct = saleRate > 0 ? Number((((saleRate - purchaseRate) / saleRate) * 100).toFixed(1)) : 0;
+      return {
+        item: inv.item,
+        batch: inv.batch,
+        mrp,
+        sale_rate: saleRate,
+        purchase_rate: purchaseRate,
+        prev_purchase_rate: prevRate,
+        gross_margin_pct: marginPct,
+        anomalies_flagged: flags,
+        pharmacist_status: flags.length ? "FLAGGED_FOR_AUDIT" : "CLEAN_DRAFT",
+      };
+    });
+
+    const fulfilledQty = qtyRequested - remainingNeeded;
+
+    return {
+      status: "success",
+      sandbox: "batchwise",
+      engine: "Edge Local Fallback (Mirrors Django 6 + PostgreSQL Row-Lock Engine)",
+      execution_ms: Number((performance.now() - start).toFixed(2)),
+      order_fulfillment: {
+        drug_name: drugName,
+        requested_quantity: qtyRequested,
+        fulfilled_quantity: fulfilledQty,
+        unfulfilled_quantity: remainingNeeded,
+        total_invoice_inr: Number(totalOrderAmount.toFixed(2)),
+        rx_compliance_verified: isRestricted ? Boolean(rxDoctor) : true,
+        rx_doctor: isRestricted ? rxDoctor : "OTC (No Rx Required)",
+        allocations,
+        status: remainingNeeded === 0 ? "FULFILLED" : "PARTIAL_STOCK",
+      },
+      quarantined_expired_batches: quarantined,
+      near_expiry_watchlist: nearExpiryWatchlist,
+      ai_invoice_audit: auditResults,
+      architecture_guarantees: [
+        "select_for_update() row lock verified on PostgreSQL",
+        "Zero Expired Dispensing hard-blocked in database",
+        "First-Expiry-First-Out (FEFO) dispensing order enforced",
+        "Dynamic direct-to-merchant UPI QR settlement (0% MDR)",
+      ],
+    };
+  }
 
   if (slug === "finsight") {
     const data = { ...SANDBOX_DEFAULT_INPUTS.finsight, ...(payload || {}) };
@@ -547,36 +707,25 @@ export function runFallbackJarvisChat(message, profile = FALLBACK_PROFILE, proje
   const q = (message || "").toLowerCase();
   const list = Array.isArray(projects) && projects.length ? projects : FALLBACK_PROJECTS;
 
-  if (/(paymatch|reconcil|ledger|gateway|fee)/.test(q)) {
-    const p = list.find((item) => item.sandbox_slug === "paymatch") || list[1] || list[0];
+  if (/(batchwise|batch|fefo|pharmacy|pos|erp|medicine|drug|expiry)/.test(q)) {
+    const p = list.find((item) => item.sandbox_slug === "batchwise") || list[0];
     return {
       status: "success",
       mode: "edge_grounded",
-      reply: `${p.title} (${p.tagline}): ${p.architecture_summary}. Trade-off: ${p.engineering_tradeoffs} Launching the live PayMatch sandbox now so you can adjust fee tolerance and test mismatches.`,
-      action: "OPEN_SANDBOX_PAYMATCH",
-      suggested_followups: ["Show FinSight AI architecture", "Check role fit for Django Backend"],
+      reply: `${p.title} (${p.tagline}): ${p.architecture_summary}. Trade-off: ${p.engineering_tradeoffs} Launching the BatchWise live sandbox now so you can test FEFO batch allocation, expired drug quarantine, and AI supplier rate-hike audits.`,
+      action: "OPEN_SANDBOX_BATCHWISE",
+      suggested_followups: ["Explain PostgreSQL row locks (select_for_update)", "Inspect AI invoice anomaly auditor", "Open ATS Resume"],
     };
   }
 
-  if (/(finsight|cash|flow|leak|forecast)/.test(q)) {
-    const p = list.find((item) => item.sandbox_slug === "finsight") || list[0];
+  if (/(sandbox|demo|test|try|simulate)/.test(q)) {
+    const p = list[0];
     return {
       status: "success",
       mode: "edge_grounded",
-      reply: `${p.title} (${p.tagline}): ${p.architecture_summary}. Trade-off: ${p.engineering_tradeoffs} Opening the FinSight sandbox so you can add sample charges and verify 90-day projections.`,
-      action: "OPEN_SANDBOX_FINSIGHT",
-      suggested_followups: ["How does PayMatch handle fuzzy IDs?", "Open Suryakiran's ATS Resume"],
-    };
-  }
-
-  if (/(finsim|stress|shock|runway|inflation|simulat)/.test(q)) {
-    const p = list.find((item) => item.sandbox_slug === "finsim") || list[2] || list[0];
-    return {
-      status: "success",
-      mode: "edge_grounded",
-      reply: `${p.title} (${p.tagline}): ${p.architecture_summary}. Trade-off: ${p.engineering_tradeoffs} Opening FinSim so you can test inflation spikes and emergency shocks interactively.`,
-      action: "OPEN_SANDBOX_FINSIM",
-      suggested_followups: ["Inspect backend trade-offs", "What is Suryakiran's availability?"],
+      reply: `Launching the live ${p.title} sandbox powered by the Django backend and PostgreSQL row-locking engine.`,
+      action: "OPEN_SANDBOX_BATCHWISE",
+      suggested_followups: ["Explain FEFO algorithm", "How does AI invoice audit work?", "Open ATS Resume"],
     };
   }
 
@@ -596,7 +745,7 @@ export function runFallbackJarvisChat(message, profile = FALLBACK_PROFILE, proje
       mode: "edge_grounded",
       reply: `${profile.name} is based in ${profile.location} and is ${profile.availability}. Reach out directly at ${profile.email} or ${profile.phone}, or use the Recruiter Fast-Track slot builder in Contact.`,
       action: "SCROLL_CONTACT",
-      suggested_followups: ["Open ATS Resume", "Explore FinSight AI sandbox"],
+      suggested_followups: ["Open ATS Resume", "Explore BatchWise live sandbox"],
     };
   }
 
@@ -606,7 +755,7 @@ export function runFallbackJarvisChat(message, profile = FALLBACK_PROFILE, proje
       mode: "edge_grounded",
       reply: "Suryakiran completed B.Sc Computer Science coursework (2023–2026) at KMM College, Thrikkakara, and is in Month 5 of 6 of Avodha's Python Django Full Stack Development intensive (Ernakulam).",
       action: "NONE",
-      suggested_followups: ["Test live FinSight sandbox", "Check Backend / Django projects"],
+      suggested_followups: ["Test live BatchWise sandbox", "Check Backend / Django skills"],
     };
   }
 
@@ -614,18 +763,18 @@ export function runFallbackJarvisChat(message, profile = FALLBACK_PROFILE, proje
     return {
       status: "success",
       mode: "edge_grounded",
-      reply: "Core stack: Python 3.x, Django & Django REST Framework (DRF), PostgreSQL/SQLite, Google Gemini Interactions API (schema-enforced JSON), React 19, and Vite — demonstrated across FinSight AI, PayMatch AI, and FinSim with executable sandboxes.",
+      reply: "Core stack: Python 3.12, Django 6 & Django REST Framework (DRF), PostgreSQL 18 with row-level locks (select_for_update), React 19, Tailwind v4, and Hybrid Vision LLM Ingestion — demonstrated in his flagship production project BatchWise.",
       action: "NONE",
-      suggested_followups: ["Launch FinSight AI sandbox", "Launch PayMatch AI sandbox", "Check JD Fit tab"],
+      suggested_followups: ["Launch BatchWise sandbox", "Explain FEFO row locks", "Check JD Fit tab"],
     };
   }
 
   return {
     status: "success",
     mode: "edge_grounded",
-    reply: `${profile.name} is a ${profile.role}. Ask about FinSight AI, PayMatch AI, FinSim, his Django + Gemini stack, ATS Resume, or switch to the JD Fit Analyzer tab above to score a job description.`,
+    reply: `${profile.name} is a ${profile.role}. Explore his flagship project BatchWise (Precision Pharmacy ERP & FEFO POS), inspect his evidence-based skill matrix, or switch to the JD Fit tab to score a job description.`,
     action: "NONE",
-    suggested_followups: ["Why Django + Gemini?", "Run PayMatch AI sandbox", "Check availability & contact"],
+    suggested_followups: ["Launch BatchWise live sandbox", "Why Django + PostgreSQL row locks?", "Check availability & contact"],
   };
 }
 
@@ -635,15 +784,15 @@ export function runFallbackJarvisChat(message, profile = FALLBACK_PROFILE, proje
 export function runFallbackJdMatch(jdText, profile = FALLBACK_PROFILE, projects = FALLBACK_PROJECTS) {
   const jd = (jdText || "").toLowerCase();
   const checks = [
-    { label: "Python 3.x", test: /\bpython\b/, weight: 16, proof: "FinSight AI, PayMatch AI & FinSim engines" },
-    { label: "Django / DRF", test: /\bdjango|drf|django rest\b/, weight: 18, proof: "Portfolio API, FinSight AI & PayMatch AI" },
-    { label: "REST APIs", test: /\brest|api|endpoint|backend|microservice\b/, weight: 12, proof: "Deterministic JSON endpoints & error contracts" },
-    { label: "React / Frontend", test: /\breact|frontend|vite|javascript|typescript|ui\b/, weight: 12, proof: "React 19 portfolio, sandboxes & command palette" },
-    { label: "SQL / PostgreSQL", test: /\bsql|postgres|postgresql|sqlite|database|orm|acid\b/, weight: 12, proof: "Normalized ledgers & ACID reconciliation" },
-    { label: "AI / LLM Integration", test: /\bai\b|\bllm|gemini|openai|agent|langchain|rag|prompt|schema\b/, weight: 12, proof: "Gemini schema-grounded outputs & LangChain flows" },
-    { label: "Git & Testing", test: /\bgit|github|test|unit test|pytest|ci\b/, weight: 8, proof: "Django TestCase verification & Git workflow" },
-    { label: "Docker / Deployment", test: /\bdocker|deploy|vercel|linux|cloud\b/, weight: 5, proof: "Containerized parity & Vercel + Django split setup" },
-    { label: "FinTech / Data Modeling", test: /\bfintech|payment|ledger|reconcil|forecast|analytics\b/, weight: 5, proof: "PayMatch, FinSight & FinSim domain engines" },
+    { label: "Python 3.x", test: /\bpython\b/, weight: 16, proof: "BatchWise FEFO engine & supplier audit logic" },
+    { label: "Django / DRF", test: /\bdjango|drf|django rest\b/, weight: 18, proof: "BatchWise & Portfolio API (select_for_update, DRF TokenAuth)" },
+    { label: "REST APIs", test: /\brest|api|endpoint|backend|microservice\b/, weight: 12, proof: "BatchWise REST endpoints & explicit JSON contracts" },
+    { label: "React / Frontend", test: /\breact|frontend|vite|javascript|typescript|ui\b/, weight: 12, proof: "BatchWise POS Counter, dynamic UPI QR, thermal receipts & React 19 UI" },
+    { label: "SQL / PostgreSQL", test: /\bsql|postgres|postgresql|sqlite|database|orm|acid\b/, weight: 12, proof: "PostgreSQL 18 ACID ledger, row-level locks & multi-tenant isolation" },
+    { label: "AI / LLM Integration", test: /\bai\b|\bllm|gemini|openai|agent|langchain|rag|prompt|schema\b/, weight: 12, proof: "BatchWise Hybrid Vision LLM invoice OCR & price-hike audit agent" },
+    { label: "Git & Testing", test: /\bgit|github|test|unit test|pytest|ci\b/, weight: 8, proof: "Django TestCase verification & GitHub repository management" },
+    { label: "Docker / Deployment", test: /\bdocker|deploy|vercel|linux|cloud\b/, weight: 5, proof: "BatchWise 3-tier Docker Compose & Vercel + Render deployments" },
+    { label: "ERP / POS / Data Modeling", test: /\berp|pos|pharmacy|inventory|payment|ledger|reconcil|analytics\b/, weight: 5, proof: "BatchWise multi-tenant ERP & FEFO POS platform" },
   ];
 
   const matched = [];

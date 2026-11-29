@@ -7,35 +7,35 @@ const FOCUS_PRESETS = {
   balanced: {
     label: 'Balanced Full Stack',
     summary:
-      'AI-Integrated Full Stack & Forward Deployed Engineer building deterministic Python/Django REST APIs, reactive React UIs, and schema-grounded Gemini AI systems.',
+      'AI-Integrated Full Stack & Forward Deployed Engineer building production-ready Python/Django backends, reactive React UIs, and schema-grounded AI systems. Proven through flagship production project BatchWise (https://github.com/skiran-ai/batchwise).',
     skillsOrder: [
-      'Languages: Python 3.x, JavaScript (ES6+), SQL, HTML5, CSS3',
-      'Backend: Django, Django REST Framework (DRF), Signed Auth, REST API Design',
-      'AI & Integration: Google Gemini API (Structured JSON), Agentic Workflows, LangChain',
-      'Frontend: React 19, Vite, Three.js / WebGL, Responsive UI',
-      'Databases & Tools: PostgreSQL, SQLite, ACID Transactions, Git/GitHub, Docker (basics)',
+      'Languages: Python 3.12, JavaScript (ES6+), SQL, HTML5, CSS3',
+      'Backend: Django 6, Django REST Framework (DRF), PostgreSQL Row-Level Locking (select_for_update), DRF TokenAuth',
+      'AI & Ingestion: Hybrid Vision LLM Ingestion, Supplier Rate-Hike & Margin Auditing, Google Gemini API',
+      'Frontend: React 19, Vite, Tailwind CSS v4, Point-of-Sale Counter, Thermal Receipt Printing',
+      'DevOps & Storage: PostgreSQL 18, SQLite, 3-Tier Docker Compose, Nginx Reverse Proxy, Git/GitHub',
     ],
   },
   backend: {
     label: 'Backend / Django Focus',
     summary:
-      'Python & Django Backend Engineer focused on normalized relational modeling (PostgreSQL/SQLite), ACID-safe multi-pass reconciliation pipelines, HMAC token auth, and sub-15ms REST endpoints.',
+      'Python & Django Backend Engineer focused on normalized relational modeling (PostgreSQL 18), atomic concurrency safety via select_for_update row locking, multi-tenant workspace isolation, and First-Expiry-First-Out (FEFO) dispensing architectures.',
     skillsOrder: [
-      'Backend Core: Python 3.x, Django 6, Django REST Framework (DRF), ORM Optimization',
-      'Data Integrity: PostgreSQL, SQLite, ACID Transactions, Query Indexing, Normalization',
-      'Security & APIs: Signed Bearer Auth, Input Validation, CORS Scoping, Django TestCase',
-      'Integrations & Frontend: Gemini API Structured Outputs, React 19, Docker (basics), Git/GitHub',
+      'Backend Core: Python 3.12, Django 6, Django REST Framework (DRF), ORM Query Optimization',
+      'Data Integrity: PostgreSQL 18, ACID Transactions, select_for_update Row Locks, Normalization, Indexing',
+      'Security & Tenancy: Multi-Tenant Workspace Isolation, DRF TokenAuth, Role-Gated Permissions, Input Sanitization',
+      'Integrations & DevOps: Hybrid LLM Provider, 3-Tier Docker Compose, Nginx, Django TestCase, Git/GitHub',
     ],
   },
   ai: {
     label: 'AI Integration Focus',
     summary:
-      'Agentic AI & Full Stack Engineer combining Google Gemini Interactions API + Pydantic schema enforcement with deterministic Python guardrails to prevent LLM arithmetic or factual hallucinations.',
+      'Agentic AI & Full Stack Engineer combining multimodal LLM vision ingestion with deterministic business guardrails — auditing distributor bills for price hikes and MRP violations with human-in-the-loop pharmacist verification.',
     skillsOrder: [
-      'AI Systems: Google Gemini API (gemini-3.5-flash-lite / 3.8-flash), Structured JSON, Context Grounding',
-      'Agent Workflows: JD Fit Evaluation, Action-Triggered UI Routing, LangChain Classification',
-      'Backend Guardrails: Python 3.x, Django DRF, Deterministic Financial Simulation & Reconciliation',
-      'Frontend & Data: React 19 Interactive Sandboxes, PostgreSQL, SQLite, Git/GitHub',
+      'AI Systems: Hybrid LLM Vision Ingestion (Cloud Vision / Ollama / Fallback), Structured OCR Extraction',
+      'Audit Agents: Automated Supplier Rate-Hike Detection (>=10%), MRP Margin Violation Checks, Low-Stock Alerts',
+      'Backend Guardrails: Python 3.x, Django DRF, Pharmacist Approval Gates, Immutable Ledger Movements',
+      'Frontend & Data: React 19 POS Terminal, PostgreSQL 18, Dynamic UPI QR (0% MDR), Git/GitHub',
     ],
   },
 };
@@ -124,19 +124,16 @@ TECHNICAL SKILLS
 ${preset.skillsOrder.join('\n')}
 
 --------------------------------------------------------------------------------
-PROJECTS (WITH LIVE SANDBOXES IN PORTFOLIO)
+FEATURED PRODUCTION PROJECT
 --------------------------------------------------------------------------------
-1. FinSight AI — Cash-Flow Leak Detector & 90-Day Liquidity Forecaster
-   • Eliminates personal liquidity surprises by detecting duplicate/recurring spend leaks.
-   • Architecture: Python, Django DRF, deterministic forecast math + AI merchant tagging.
-
-2. PayMatch AI — Multi-Pass Payment Reconciliation & Fee Anomaly Engine
-   • Resolves gateway fee mismatches, retry suffix IDs, and missing ledger settlements.
-   • Architecture: Python, Django, ACID transactions, exact-ID + fuzzy matching pipeline.
-
-3. FinSim — Macroeconomic Shock & Personal Runway Stress Simulator
-   • Models inflation spikes, income drops, and emergency costs in sub-15ms stateless runs.
-   • Architecture: Python, Django, React interactive SVG runway trajectory.
+1. BatchWise — Precision Multi-Tenant Pharmacy ERP & FEFO POS Platform
+   • Problem: Eliminates ₹1.5L–₹3L+/year in expired medicine waste and manual distributor-bill entry errors.
+   • FEFO Engine: Enforces First-Expiry-First-Out dispensing, hard-blocking expired batches at the PostgreSQL layer.
+   • Concurrency Safety: Employs PostgreSQL row-level locks (select_for_update) inside atomic transactions to eliminate checkout race conditions.
+   • AI Bill Ingestion: Hybrid Vision LLM pipeline audits distributor bills, flagging supplier rate hikes (>=10%) and MRP violations with human-in-the-loop review.
+   • Direct Settlement: Dynamically generates store UPI QR codes (0% MDR) settling directly into store bank accounts.
+   • Production Stack: Python 3.12, Django 6, DRF, PostgreSQL 18, React 19, Tailwind CSS v4, Docker Compose, Nginx.
+   • Repository: https://github.com/skiran-ai/batchwise | Live Portfolio Sandbox Included
 
 --------------------------------------------------------------------------------
 EDUCATION & TRAINING

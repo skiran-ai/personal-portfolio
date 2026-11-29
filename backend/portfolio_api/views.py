@@ -455,6 +455,7 @@ def analytics_summary(request):
         "counts": {
             "resume_download": counts.get('resume_download', 0),
             "cv_download": counts.get('cv_download', 0),
+            "sandbox_batchwise": counts.get('sandbox_batchwise', 0),
             "sandbox_finsight": counts.get('sandbox_finsight', 0),
             "sandbox_paymatch": counts.get('sandbox_paymatch', 0),
             "sandbox_finsim": counts.get('sandbox_finsim', 0),
@@ -528,9 +529,13 @@ def _render_ats_text(is_cv: bool = False) -> str:
         f"LinkedIn: {PROFILE_INFO['socials']['linkedin']} | GitHub: {PROFILE_INFO['socials']['github']}\n"
         f"Portfolio: {PROFILE_INFO['portfolio']}\n\n"
         "PROJECTS\n"
-        "1. FinSight AI - Cash-Flow Leak Detector & 90-Day Liquidity Forecaster (Python, DRF, LangChain, PostgreSQL)\n"
-        "2. PayMatch AI - Multi-Pass Payment Reconciliation & Fee Anomaly Engine (Python, Django DRF, PostgreSQL)\n"
-        "3. FinSim - Macroeconomic Shock & Personal Runway Stress Simulator (Python, Django, React)\n\n"
+        "1. BatchWise — Precision Multi-Tenant Pharmacy ERP & FEFO POS (Python, Django DRF, PostgreSQL, React 19, Docker)\n"
+        "   • Architected a multi-tenant pharmacy SaaS platform enforcing First-Expiry-First-Out (FEFO) dispensing.\n"
+        "   • Implemented PostgreSQL row-level locking (select_for_update) inside atomic transactions to block race conditions.\n"
+        "   • Integrated hybrid AI distributor invoice OCR with automated supplier rate-hike (>=10%) and MRP anomaly audits.\n"
+        "   • Saves ₹1.5L–₹3.0L+/year in expired medicine waste with 90-day clearance discounts and Supplier Return Debit Notes.\n"
+        "   • Direct-to-store merchant UPI QR settlement (0% MDR) and thermal receipt printer.\n"
+        "   • Code: https://github.com/skiran-ai/batchwise\n\n"
         "EDUCATION\n"
         + "\n".join(f"- {e['degree']} | {e['institution']} ({e['period']})" for e in PROFILE_INFO['education'])
     )

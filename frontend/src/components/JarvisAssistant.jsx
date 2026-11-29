@@ -25,8 +25,8 @@ export default function JarvisAssistant({
     {
       id: 1,
       sender: 'jarvis',
-      text: "Hello! I'm Jarvis, grounded on Suryakiran's verified profile and Django project database. Ask technical questions, launch a live project sandbox, or switch to the JD Fit tab to evaluate a role.",
-      followups: ['Open FinSight AI sandbox', 'What are PayMatch AI trade-offs?', 'Open ATS Resume'],
+      text: "Hello! I'm Jarvis, grounded on Suryakiran's verified profile and Django project database. Ask technical questions about BatchWise, launch the live FEFO sandbox, or switch to the JD Fit tab to evaluate a role.",
+      followups: ['Launch BatchWise live sandbox', 'Explain BatchWise FEFO architecture', 'Open ATS Resume'],
     },
   ]);
   const [inputMessage, setInputMessage] = useState('');
@@ -51,6 +51,7 @@ export default function JarvisAssistant({
     else if (action === 'SCROLL_SKILLS') document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' });
     else if (action === 'SCROLL_PROJECTS') document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
     else if (action === 'SCROLL_CONTACT') document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+    else if (action === 'OPEN_SANDBOX_BATCHWISE') onOpenSandbox?.('batchwise');
     else if (action === 'OPEN_SANDBOX_FINSIGHT') onOpenSandbox?.('finsight');
     else if (action === 'OPEN_SANDBOX_PAYMATCH') onOpenSandbox?.('paymatch');
     else if (action === 'OPEN_SANDBOX_FINSIM') onOpenSandbox?.('finsim');
@@ -386,7 +387,7 @@ export default function JarvisAssistant({
               >
                 <input
                   type="text"
-                  placeholder="Ask about Django architecture, PayMatch, or skills..."
+                  placeholder="Ask about BatchWise, PostgreSQL row locks, or FEFO..."
                   value={inputMessage}
                   onChange={(e) => setInputMessage(e.target.value)}
                   className="form-input"

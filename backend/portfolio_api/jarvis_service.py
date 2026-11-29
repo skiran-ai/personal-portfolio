@@ -20,6 +20,7 @@ ALLOWED_ACTIONS = {
     "SCROLL_PROJECTS",
     "SCROLL_CONTACT",
     "OPEN_RESUME",
+    "OPEN_SANDBOX_BATCHWISE",
     "OPEN_SANDBOX_FINSIGHT",
     "OPEN_SANDBOX_PAYMATCH",
     "OPEN_SANDBOX_FINSIM",
@@ -31,7 +32,7 @@ class JarvisChatOutput(BaseModel):
     action: str = Field(
         description=(
             "Optional UI action. Must be exactly one of: NONE, SCROLL_ABOUT, SCROLL_SKILLS, "
-            "SCROLL_PROJECTS, SCROLL_CONTACT, OPEN_RESUME, OPEN_SANDBOX_FINSIGHT, "
+            "SCROLL_PROJECTS, SCROLL_CONTACT, OPEN_RESUME, OPEN_SANDBOX_BATCHWISE, OPEN_SANDBOX_FINSIGHT, "
             "OPEN_SANDBOX_PAYMATCH, OPEN_SANDBOX_FINSIM."
         )
     )
@@ -84,24 +85,24 @@ def _fallback_chat(user_message: str, projects: list[dict]) -> dict:
     tokens = set(re.findall(r"[a-z0-9]+", q))
 
     if any(k in tokens for k in ("sandbox", "demo", "try", "test")):
-        if "paymatch" in tokens or "reconcil" in q:
+        if any(w in tokens for w in ("batchwise", "batch", "fefo", "pharmacy", "pos", "erp")):
             return {
-                "reply": "Opening the PayMatch AI live reconciliation sandbox so you can test gateway vs ledger discrepancy detection directly against the Django backend.",
-                "action": "OPEN_SANDBOX_PAYMATCH",
-                "suggested_followups": ["Explain PayMatch trade-offs", "Open FinSight AI sandbox", "Analyze a Job Description"],
+                "reply": "Launching the BatchWise live sandbox. Test FEFO batch allocation, database-level expired drug quarantine, and AI supplier rate-hike audits directly against the Django backend.",
+                "action": "OPEN_SANDBOX_BATCHWISE",
+                "suggested_followups": ["Explain BatchWise FEFO architecture", "How does AI invoice audit work?", "Open ATS Resume"],
                 "mode": "grounded_local",
             }
-        if "finsim" in tokens or "stress" in tokens or "simulat" in q:
+        if "paymatch" in tokens or "reconcil" in q:
             return {
-                "reply": "Launching the FinSim macroeconomic stress simulator. Adjust inflation, income shock, and emergency expenses to compute runway.",
-                "action": "OPEN_SANDBOX_FINSIM",
-                "suggested_followups": ["How does FinSim calculate runway?", "Open PayMatch AI sandbox", "View ATS Resume"],
+                "reply": "Opening the reconciliation sandbox so you can test discrepancy detection directly against the Django backend.",
+                "action": "OPEN_SANDBOX_PAYMATCH",
+                "suggested_followups": ["Launch BatchWise sandbox", "Explain BatchWise architecture", "Analyze a Job Description"],
                 "mode": "grounded_local",
             }
         return {
-            "reply": "Launching the FinSight AI live cash-flow analyzer sandbox powered by the Django backend.",
-            "action": "OPEN_SANDBOX_FINSIGHT",
-            "suggested_followups": ["Test PayMatch AI sandbox", "Test FinSim sandbox", "Explain FinSight architecture"],
+            "reply": "Launching the BatchWise live sandbox — test First-Expiry-First-Out (FEFO) dispensing and AI supplier invoice auditing powered by the Django backend.",
+            "action": "OPEN_SANDBOX_BATCHWISE",
+            "suggested_followups": ["Explain BatchWise architecture", "Inspect PostgreSQL row locking", "Open ATS Resume"],
             "mode": "grounded_local",
         }
 
@@ -114,7 +115,7 @@ def _fallback_chat(user_message: str, projects: list[dict]) -> dict:
         }
 
     if projects and (
-        any(w in tokens for w in ("project", "projects", "finsight", "paymatch", "finsim", "architecture", "tradeoff", "tradeoffs"))
+        any(w in tokens for w in ("project", "projects", "batchwise", "batch", "architecture", "tradeoff", "tradeoffs"))
         or "trade-off" in q
     ):
         best = max(
@@ -126,7 +127,7 @@ def _fallback_chat(user_message: str, projects: list[dict]) -> dict:
                 f"{best['title']} — {best.get('tagline', '')}\n"
                 f"• Problem: {best.get('problem_statement', best.get('description'))}\n"
                 f"• Trade-off: {best.get('engineering_tradeoffs') or 'See the Under-the-Hood inspector on the project card.'}\n"
-                f"Tip: Add GEMINI_API_KEY in backend/.env to enable open-ended Gemini 3.8 Flash ({GEMINI_MODEL}) technical Q&A."
+                f"• GitHub: {best.get('github_url', 'https://github.com/skiran-ai/batchwise')}"
             ),
             "action": "SCROLL_PROJECTS",
             "suggested_followups": ["Launch interactive sandbox", "Analyze fit against a JD", "Open ATS Resume"],
@@ -162,22 +163,22 @@ def _fallback_chat(user_message: str, projects: list[dict]) -> dict:
     if any(w in tokens for w in ("skill", "skills", "stack", "tech", "python", "django", "react", "ai", "gemini", "postgres", "postgresql")):
         return {
             "reply": (
-                "Suryakiran focuses on Python 3, Django & DRF backends, PostgreSQL/SQLite modeling, React 19 frontends, "
-                "and schema-grounded Gemini/LangChain AI integrations. Check the Evidence-Based Tech Stack section to jump straight to project proof."
+                "Suryakiran focuses on Python 3, Django 6 & DRF backends, PostgreSQL row-level locking (select_for_update), "
+                "React 19 frontends, and schema-grounded AI integrations proven in BatchWise. Check the Evidence-Based Tech Stack section to jump straight to project proof."
             ),
             "action": "SCROLL_SKILLS",
-            "suggested_followups": ["Try FinSight AI sandbox", "Try PayMatch AI sandbox", "Run a JD Match check"],
+            "suggested_followups": ["Try BatchWise live sandbox", "Explain FEFO row-locks", "Run a JD Match check"],
             "mode": "grounded_local",
         }
 
     return {
         "reply": (
             "I am running in grounded local retrieval mode (GEMINI_API_KEY is not configured in backend/.env yet). "
-            "I can still navigate you to Suryakiran's live project sandboxes (FinSight AI, PayMatch AI, FinSim), "
+            "I can navigate you to Suryakiran's flagship project (BatchWise — Precision Multi-Tenant Pharmacy ERP & POS), "
             "evidence-backed skills, ATS Resume, or run a deterministic JD overlap analysis in the JD Fit tab."
         ),
         "action": "NONE",
-        "suggested_followups": ["Open FinSight AI sandbox", "What is his Django & AI stack?", "Open ATS Resume"],
+        "suggested_followups": ["Open BatchWise sandbox", "What is his Django & AI stack?", "Open ATS Resume"],
         "mode": "grounded_local",
     }
 
@@ -186,18 +187,17 @@ def _fallback_jd_match(job_description: str, projects: list[dict]) -> dict:
     """Honest keyword & evidence overlap analyzer when GEMINI_API_KEY is unavailable."""
     jd_lower = job_description.lower()
     evidence_catalog = [
-        ("Python", "FinSight AI / PayMatch AI / FinSim (Backend engines & simulation logic)"),
-        ("Django", "Portfolio API / FinSight AI / PayMatch AI (REST APIs, ORM, signed auth)"),
+        ("Python", "BatchWise (FEFO allocation engine, supplier invoice audit, PostgreSQL row locks)"),
+        ("Django", "BatchWise / Portfolio API (Multi-tenant architecture, select_for_update, DRF TokenAuth)"),
         ("REST", "Django REST Framework endpoints & explicit API contracts"),
-        ("PostgreSQL", "Normalized schemas & reconciliation batch pipelines"),
+        ("PostgreSQL", "BatchWise (Normalized schemas, ACID transactions, select_for_update row locking)"),
         ("SQLite", "Local relational persistence & Django ORM migrations"),
-        ("React", "Modular React 19 portfolio SPA & interactive sandbox UI"),
-        ("JavaScript", "ES6+ frontend state management & API fallback architecture"),
-        ("LangChain", "FinSight AI transaction parsing & categorization chains"),
-        ("AI", "Jarvis structured output agent & FinSight/PayMatch classification"),
-        ("LLM", "Structured JSON schema grounding & deterministic verification"),
-        ("Docker", "Containerization fundamentals for reproducible environments"),
-        ("Git", "Versioned development workflow on GitHub"),
+        ("React", "BatchWise (POS Counter, Dynamic Store UPI QR, Thermal Receipt Printer) & Portfolio UI"),
+        ("JavaScript", "ES6+ frontend state management, barcode scanners & API fallback architecture"),
+        ("AI", "Jarvis structured output agent & BatchWise Hybrid Vision LLM Ingestion"),
+        ("LLM", "BatchWise supplier rate-hike & MRP anomaly auditing with pharmacist gates"),
+        ("Docker", "BatchWise (3-tier Docker Compose: db, backend, frontend with Nginx)"),
+        ("Git", "Versioned development workflow on GitHub (@skiran-ai/batchwise)"),
     ]
     matched = []
     project_evidence = []
@@ -229,9 +229,9 @@ def _fallback_jd_match(job_description: str, projects: list[dict]) -> dict:
         "project_evidence": project_evidence or [f"{p['title']}: {', '.join(p.get('technologies', []))}" for p in projects[:3]],
         "honest_gaps": common_gaps,
         "interview_questions": [
-            "How did you prevent false-positive fuzzy matches in PayMatch AI when duplicate amounts appear?",
-            "Why did you keep cash-flow arithmetic deterministic in Python instead of relying on an LLM in FinSight AI?",
-            "How did you secure Django admin mutations without exposing secrets in the React client?",
+            "How did you prevent race conditions during concurrent POS checkouts using select_for_update in BatchWise?",
+            "How does your FEFO allocation algorithm ensure zero expired medicines are ever dispensed to patients?",
+            "Why did you place human-in-the-loop pharmacist approval gates between AI invoice OCR extraction and inventory commits?",
         ],
         "mode": "grounded_local",
     }
@@ -305,7 +305,7 @@ def analyze_jd_match(job_description: str, projects: list[dict]) -> dict:
         "1. Score honestly (0-100) using ONLY the verified profile & projects below.\n"
         "2. Never exaggerate experience or claim production experience he does not have.\n"
         "3. Explicitly call out honest gaps (e.g., if JD asks for 5+ years, AWS EKS, or Go, state it transparently while noting transferable Python/Django strengths).\n"
-        "4. Cite concrete projects (FinSight AI, PayMatch AI, FinSim, Portfolio API) as evidence.\n\n"
+        "4. Cite concrete projects (BatchWise, Portfolio API) as evidence.\n\n"
         f"VERIFIED CANDIDATE CONTEXT:\n{grounding}"
     )
 

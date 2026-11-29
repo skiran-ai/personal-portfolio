@@ -57,7 +57,7 @@ export default function App() {
   const activeUtteranceRef = useRef(null);
 
   const getHeroBriefSpeech = () =>
-    'Hello! Suryakiran P J is an AI-Integrated Full Stack and Forward Deployed Engineer specializing in Python, Django REST Framework, React, and schema-grounded Gemini AI systems. Feel free to test his FinSight, PayMatch, and FinSim live sandboxes or run the Job Description fit analyzer.';
+    'Hello! Suryakiran P J is an AI-Integrated Full Stack and Forward Deployed Engineer specializing in Python, Django REST Framework, React, and schema-grounded Gemini AI systems. Feel free to explore his BatchWise precision pharmacy ERP case study and live sandbox or run the Job Description fit analyzer.';
 
   const fetchPortfolioData = useCallback(async () => {
     let loadedGithub = false;

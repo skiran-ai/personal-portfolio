@@ -17,18 +17,18 @@ export default function Projects({
   const [archTab, setArchTab] = useState('flow'); // 'flow' | 'api' | 'tradeoffs'
 
   const filterTabs = [
-    { key: 'all', label: 'All Projects' },
+    { key: 'all', label: 'All Modules' },
     { key: 'django', label: 'Python & Django' },
-    { key: 'ai', label: 'AI & Agents' },
-    { key: 'fintech', label: 'FinTech Systems' },
+    { key: 'ai', label: 'AI & Ingestion' },
+    { key: 'erp', label: 'FEFO ERP & POS' },
   ];
 
   const matchesFilter = (proj) => {
     if (!activeFilter || activeFilter === 'all') return true;
     const haystack = JSON.stringify(proj).toLowerCase();
-    if (activeFilter === 'ai') return haystack.includes('ai') || haystack.includes('langchain') || haystack.includes('gemini');
+    if (activeFilter === 'ai') return haystack.includes('ai') || haystack.includes('llm') || haystack.includes('ocr');
     if (activeFilter === 'django') return haystack.includes('django') || haystack.includes('python');
-    if (activeFilter === 'fintech') return haystack.includes('fin') || haystack.includes('paymatch') || haystack.includes('cash') || haystack.includes('reconcil');
+    if (activeFilter === 'erp') return haystack.includes('erp') || haystack.includes('pos') || haystack.includes('fefo') || haystack.includes('pharmacy') || haystack.includes('batch');
     return haystack.includes(activeFilter.toLowerCase());
   };
 
@@ -57,13 +57,13 @@ export default function Projects({
         <div style={{ textAlign: 'center', marginBottom: '36px' }}>
           <div className="section-index-pill">
             <FolderGit2 size={14} color="var(--cyan)" />
-            <span>03 // EXECUTABLE CASE STUDIES</span>
+            <span>03 // EXECUTABLE PRODUCTION PROJECT</span>
           </div>
           <h2 style={{ fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)', fontWeight: '800', color: '#fff', marginBottom: '12px' }}>
-            Projects &amp; <span className="font-serif-accent" style={{ color: 'var(--cyan)', fontSize: '1.12em' }}>Live Sandboxes</span>
+            Production Project &amp; <span className="font-serif-accent" style={{ color: 'var(--cyan)', fontSize: '1.12em' }}>Live Sandbox</span>
           </h2>
           <p style={{ color: 'var(--text-secondary)', maxWidth: '650px', margin: '0 auto', fontSize: '0.96rem' }}>
-            Inspect data-flow pipelines, API contracts, engineering trade-offs, and run live Python/Django simulations directly without signing up.
+            Inspect data-flow pipelines, PostgreSQL row locks (select_for_update), API contracts, and run the live FEFO dispensing simulation directly.
           </p>
         </div>
 

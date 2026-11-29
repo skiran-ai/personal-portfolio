@@ -69,43 +69,51 @@ PROFILE_INFO = {
         {
             "category": "Python & Django Backend",
             "skills": [
-                {"name": "Python 3.x", "tier": "Core", "evidence": ["FinSight AI", "PayMatch AI", "FinSim"], "note": "Deterministic logic, data pipelines, simulation engines"},
-                {"name": "Django & DRF", "tier": "Core", "evidence": ["FinSight AI", "PayMatch AI", "Portfolio API"], "note": "REST APIs, ORM optimization, signed token auth"},
-                {"name": "PostgreSQL & SQLite", "tier": "Applied", "evidence": ["FinSight AI", "PayMatch AI"], "note": "Normalized schemas, ACID transactions, indexing"},
-                {"name": "API Security & Auth", "tier": "Applied", "evidence": ["Portfolio API", "PayMatch AI"], "note": "Bearer signing, CORS scoping, input validation"},
+                {"name": "Python 3.x", "tier": "Core", "evidence": ["BatchWise"], "note": "Deterministic FEFO allocation, supplier rate-hike audit engines, atomic checkout"},
+                {"name": "Django & DRF", "tier": "Core", "evidence": ["BatchWise", "Portfolio API"], "note": "REST APIs, select_for_update row locks, multi-tenant isolation, token auth"},
+                {"name": "PostgreSQL & SQLite", "tier": "Core", "evidence": ["BatchWise", "Portfolio API"], "note": "Normalized schemas, ACID transaction safety, foreign key indexes"},
+                {"name": "API Security & Auth", "tier": "Applied", "evidence": ["BatchWise", "Portfolio API"], "note": "Role-gated endpoints, Bearer tokens, CORS scoping, input sanitation"},
             ],
         },
         {
             "category": "Agentic AI & LLM Systems",
             "skills": [
-                {"name": "Gemini API & Structured Output", "tier": "Core", "evidence": ["Jarvis Agent", "FinSight AI"], "note": "Pydantic schema-enforced LLM responses"},
-                {"name": "Tool-Calling & Action Agents", "tier": "Applied", "evidence": ["Jarvis Agent", "PayMatch AI"], "note": "Intent-to-UI actions & automated triage"},
-                {"name": "Prompt & Context Grounding", "tier": "Applied", "evidence": ["Jarvis Agent", "FinSim"], "note": "Zero-hallucination retrieval over verified data"},
-                {"name": "LangChain Workflows", "tier": "Applied", "evidence": ["FinSight AI"], "note": "Statement parsing & expense classification chains"},
+                {"name": "Gemini API & Structured Output", "tier": "Core", "evidence": ["Jarvis Agent", "BatchWise AI"], "note": "Pydantic schema-enforced LLM responses, structured OCR drafts"},
+                {"name": "Tool-Calling & Action Agents", "tier": "Applied", "evidence": ["Jarvis Agent", "BatchWise AI"], "note": "Intent-to-UI triggers & supplier invoice anomaly audits"},
+                {"name": "Prompt & Context Grounding", "tier": "Applied", "evidence": ["Jarvis Agent", "BatchWise AI"], "note": "Zero-hallucination retrieval over verified database records"},
+                {"name": "Hybrid LLM Workflows", "tier": "Applied", "evidence": ["BatchWise AI"], "note": "Vision OCR -> Rate-Hike & Margin Audits -> Pharmacist commit gate"},
             ],
         },
         {
             "category": "Frontend & Interactive UI",
             "skills": [
-                {"name": "React 19 & Hooks", "tier": "Core", "evidence": ["Portfolio UI", "FinSim"], "note": "Modular state architecture & API fallbacks"},
-                {"name": "JavaScript (ES6+) & Vite", "tier": "Core", "evidence": ["Portfolio UI", "FinSight AI"], "note": "Fast bundling, responsive telemetry & command UI"},
-                {"name": "Tailwind CSS & Glass UI", "tier": "Applied", "evidence": ["Portfolio UI"], "note": "Accessible layouts & reduced-motion support"},
-                {"name": "Three.js / WebGL", "tier": "Applied", "evidence": ["Portfolio UI", "FinSim"], "note": "Lightweight 3D depth with 2D fallback"},
+                {"name": "React 19 & Hooks", "tier": "Core", "evidence": ["Portfolio UI", "BatchWise POS"], "note": "Modular state architecture, thermal receipt printing, POS counter"},
+                {"name": "JavaScript (ES6+) & Vite", "tier": "Core", "evidence": ["Portfolio UI", "BatchWise"], "note": "Fast bundling, barcode keyboard listeners, responsive telemetry"},
+                {"name": "Tailwind CSS & Glass UI", "tier": "Applied", "evidence": ["Portfolio UI", "BatchWise"], "note": "Accessible layouts, emerald pharmacy theme, dark obsidian"},
+                {"name": "Three.js / WebGL", "tier": "Applied", "evidence": ["Portfolio UI", "BatchWise 3D Hero"], "note": "Lightweight 3D interactive hero with graceful fallbacks"},
             ],
         },
         {
             "category": "DevOps & Engineering Craft",
             "skills": [
-                {"name": "Git & GitHub", "tier": "Core", "evidence": ["Portfolio API", "FinSight AI"], "note": "Branching, clean diffs, repository management"},
-                {"name": "REST Testing & Debugging", "tier": "Applied", "evidence": ["PayMatch AI", "Portfolio API"], "note": "Django TestCase & endpoint contract checks"},
-                {"name": "Docker Fundamentals", "tier": "Applied", "evidence": ["PayMatch AI", "FinSim"], "note": "Containerized service reproducibility"},
-                {"name": "Linux CLI & Deployment", "tier": "Applied", "evidence": ["Portfolio API"], "note": "Env config, CORS/reverse proxy setup"},
+                {"name": "Git & GitHub", "tier": "Core", "evidence": ["BatchWise", "Portfolio API"], "note": "Clean semantic commits, repository architecture, branching"},
+                {"name": "REST Testing & Debugging", "tier": "Applied", "evidence": ["BatchWise", "Portfolio API"], "note": "Django TestCase, atomic rollback checks, API contracts"},
+                {"name": "Docker & Compose", "tier": "Applied", "evidence": ["BatchWise (3-tier)"], "note": "Reproducible multi-service deployment (db, backend, frontend)"},
+                {"name": "Linux CLI & Deployment", "tier": "Applied", "evidence": ["BatchWise (Render/Vercel)", "Portfolio API"], "note": "Nginx reverse proxy, WhiteNoise, env config"},
             ],
         },
     ],
 }
 
 PROJECT_METADATA_DEFAULTS = {
+    "batchwise": {
+        "tagline": "Precision Multi-Tenant Pharmacy ERP & FEFO POS Engine",
+        "problem_statement": "Retail pharmacies leak ₹1.5L–₹3L+ annually in expired medicine write-offs and face severe regulatory liabilities from expired dispensing or distributor invoice price-hike errors.",
+        "architecture_summary": "React 19 + Tailwind POS -> Nginx Reverse Proxy -> Django 6 + DRF (select_for_update row locks) -> PostgreSQL 18 ACID Ledger + Multi-Tenant Isolation + Hybrid Vision LLM Ingestion",
+        "engineering_tradeoffs": "Enforced strict First-Expiry-First-Out (FEFO) dispensing and database-level row locks (select_for_update) inside atomic transactions to eliminate expired drug dispensing and cashier race conditions, while decoupling AI invoice OCR behind a human-in-the-loop pharmacist commit gate to eliminate catalog contamination.",
+        "api_contract_sample": "POST /api/sales/orders/checkout/ -> { items: [{ product_id, quantity }] } => locks batches, verifies non-expired, commits FEFO depletion, generates dynamic store UPI QR",
+        "sandbox_slug": "batchwise",
+    },
     "finsight": {
         "tagline": "Cash-Flow Leak Detector & 90-Day Liquidity Forecaster",
         "problem_statement": "Individuals struggle to spot recurring subscription creep and end-of-month balance shortfalls across uncategorized bank statements.",
@@ -135,6 +143,8 @@ PROJECT_METADATA_DEFAULTS = {
 
 def infer_sandbox_slug(title: str) -> str:
     lower = (title or "").lower()
+    if "batch" in lower:
+        return "batchwise"
     if "finsight" in lower:
         return "finsight"
     if "paymatch" in lower:

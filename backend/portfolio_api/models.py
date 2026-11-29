@@ -101,6 +101,7 @@ class PortfolioEvent(models.Model):
     ALLOWED_TYPES = {
         'resume_download',
         'cv_download',
+        'sandbox_batchwise',
         'sandbox_finsight',
         'sandbox_paymatch',
         'sandbox_finsim',

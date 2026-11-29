@@ -41,6 +41,7 @@ export default function ProjectSandboxModal({ sandboxSlug, onClose }) {
   if (!sandboxSlug || !payload) return null;
 
   const titles = {
+    batchwise: 'BatchWise — Precision FEFO Dispensing & AI Invoice Audit Sandbox',
     finsight: 'FinSight AI — Live Cash-Flow & Leak Sandbox',
     paymatch: 'PayMatch AI — Multi-Pass Reconciliation Sandbox',
     finsim: 'FinSim — Macroeconomic Shock & Runway Simulator',
@@ -136,6 +137,97 @@ export default function ProjectSandboxModal({ sandboxSlug, onClose }) {
         </div>
 
         {/* Inputs */}
+        {sandboxSlug === 'batchwise' && payload.order && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '18px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px' }}>
+              <div>
+                <label style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                  Medicine Order (FEFO Test)
+                </label>
+                <input
+                  type="text"
+                  className="form-input"
+                  value={payload.order.drug_name}
+                  onChange={(e) => {
+                    const next = { ...payload, order: { ...payload.order, drug_name: e.target.value } };
+                    setPayload(next);
+                  }}
+                />
+              </div>
+
+              <div>
+                <label style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>
+                  Quantity to Dispense (Strips): <strong>{payload.order.quantity_requested}</strong>
+                </label>
+                <input
+                  type="range"
+                  min="5"
+                  max="45"
+                  step="5"
+                  style={{ width: '100%', accentColor: 'var(--cyan)' }}
+                  value={payload.order.quantity_requested}
+                  onChange={(e) => {
+                    const next = { ...payload, order: { ...payload.order, quantity_requested: Number(e.target.value) } };
+                    setPayload(next);
+                    executeSandbox('batchwise', next);
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Quick Simulation Toggles */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
+              <button
+                type="button"
+                className="btn-secondary"
+                style={{ fontSize: '0.78rem', padding: '6px 12px' }}
+                onClick={() => {
+                  const currentHike = payload.invoice_audit_sample?.[1]?.purchase_rate === 110;
+                  const nextAudit = payload.invoice_audit_sample.map((item, idx) => {
+                    if (idx !== 1) return item;
+                    return { ...item, purchase_rate: currentHike ? 88 : 110 };
+                  });
+                  const next = { ...payload, invoice_audit_sample: nextAudit };
+                  setPayload(next);
+                  executeSandbox('batchwise', next);
+                }}
+              >
+                <RefreshCw size={13} />
+                <span>Toggle Supplier +25% Rate Hike Anomaly</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn-secondary"
+                style={{ fontSize: '0.78rem', padding: '6px 12px' }}
+                onClick={() => {
+                  const currentMRP = payload.invoice_audit_sample?.[0]?.sale_rate === 35;
+                  const nextAudit = payload.invoice_audit_sample.map((item, idx) => {
+                    if (idx !== 0) return item;
+                    return { ...item, sale_rate: currentMRP ? 30 : 35 };
+                  });
+                  const next = { ...payload, invoice_audit_sample: nextAudit };
+                  setPayload(next);
+                  executeSandbox('batchwise', next);
+                }}
+              >
+                <AlertTriangle size={13} color="#f59e0b" />
+                <span>Toggle Sale Rate &gt; MRP Violation</span>
+              </button>
+
+              <button
+                type="button"
+                className="btn-primary"
+                style={{ fontSize: '0.78rem', padding: '6px 14px', marginLeft: 'auto' }}
+                onClick={() => executeSandbox('batchwise', payload)}
+              >
+                <Play size={13} />
+                <span>Run Backend FEFO Lock</span>
+              </button>
+            </div>
+          </div>
+        )}
+
         {sandboxSlug === 'finsight' && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '18px' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px' }}>
@@ -385,6 +477,196 @@ export default function ProjectSandboxModal({ sandboxSlug, onClose }) {
         ) : (
           result && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+              {sandboxSlug === 'batchwise' && result.order_fulfillment && (
+                <>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '12px' }}>
+                    <MetricCard label="Order Fulfillment" value={`${result.order_fulfillment.fulfilled_quantity} / ${result.order_fulfillment.requested_quantity} Units`} accent="#10b981" />
+                    <MetricCard label="Total Invoice (INR)" value={`₹${result.order_fulfillment.total_invoice_inr}`} accent="var(--cyan)" />
+                    <MetricCard label="Expired Batches Barred" value={`${result.quarantined_expired_batches?.length || 0} Quarantined`} accent="#ef4444" />
+                    <MetricCard label="Near-Expiry Watchlist" value={`${result.near_expiry_watchlist?.length || 0} Batches (<90d)`} accent="#f59e0b" />
+                  </div>
+
+                  {/* Allocations & Zero Expired Proof */}
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '12px' }}>
+                    {/* FEFO Table */}
+                    <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-subtle)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                        <span style={{ fontSize: '0.82rem', fontWeight: '700', color: '#fff' }}>
+                          FEFO Batch Depletion (Earliest Expiry First)
+                        </span>
+                        <span className="tech-pill tech-pill-emerald" style={{ fontSize: '0.68rem', padding: '2px 7px' }}>
+                          select_for_update Row Lock
+                        </span>
+                      </div>
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                        {result.order_fulfillment.allocations?.map((alloc, idx) => (
+                          <div
+                            key={idx}
+                            style={{
+                              padding: '10px 12px',
+                              borderRadius: '10px',
+                              background: 'rgba(0, 242, 254, 0.04)',
+                              border: '1px solid rgba(0, 242, 254, 0.2)',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              fontSize: '0.78rem',
+                            }}
+                          >
+                            <div>
+                              <div style={{ fontWeight: '700', color: '#fff', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                <span>Batch: {alloc.batch_number}</span>
+                                {alloc.is_near_expiry && (
+                                  <span style={{ fontSize: '0.66rem', color: '#f59e0b', background: 'rgba(245, 158, 11, 0.15)', padding: '1px 6px', borderRadius: '6px' }}>
+                                    Near-Expiry Priority
+                                  </span>
+                                )}
+                              </div>
+                              <div style={{ color: 'var(--text-muted)', fontSize: '0.72rem', marginTop: '2px' }}>
+                                Exp: {alloc.expiry_date} ({alloc.expiry_days} days left)
+                              </div>
+                            </div>
+                            <div style={{ textAlign: 'right' }}>
+                              <div style={{ fontWeight: '800', color: 'var(--cyan)' }}>
+                                {alloc.units_allocated} units × ₹{alloc.unit_rate}
+                              </div>
+                              <div style={{ color: '#94a3b8', fontSize: '0.72rem' }}>
+                                Subtotal: ₹{alloc.subtotal}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Expired Batches Blocked */}
+                    <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(239, 68, 68, 0.04)', border: '1px solid rgba(239, 68, 68, 0.25)' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
+                        <span style={{ fontSize: '0.82rem', fontWeight: '700', color: '#fca5a5' }}>
+                          Database-Level Expired Quarantine
+                        </span>
+                        <span style={{ fontSize: '0.68rem', background: 'rgba(239, 68, 68, 0.2)', color: '#f87171', padding: '2px 7px', borderRadius: '6px', fontWeight: '700' }}>
+                          0 Units Dispensed
+                        </span>
+                      </div>
+                      {result.quarantined_expired_batches?.map((b, idx) => (
+                        <div
+                          key={idx}
+                          style={{
+                            padding: '10px',
+                            borderRadius: '10px',
+                            background: 'rgba(0,0,0,0.3)',
+                            border: '1px solid rgba(239, 68, 68, 0.3)',
+                            marginBottom: '8px',
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: '700', color: '#fca5a5' }}>
+                            <span>Batch: {b.batch_number} ({b.stock_available} units in storage)</span>
+                            <span>Expired {Math.abs(b.expiry_days)} days ago</span>
+                          </div>
+                          <p style={{ margin: '4px 0 0', fontSize: '0.72rem', color: '#fecaca' }}>
+                            {b.reason}
+                          </p>
+                        </div>
+                      ))}
+                      {(!result.quarantined_expired_batches || result.quarantined_expired_batches.length === 0) && (
+                        <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>No expired batches found in catalog.</div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* AI Invoice Ingestion Audit Stream */}
+                  <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border-subtle)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+                      <span style={{ fontSize: '0.82rem', fontWeight: '700', color: '#fff' }}>
+                        AI Supplier Invoice Anomaly Audit (Pharmacist Commit Gate)
+                      </span>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
+                        Scanned bill line items audited before committing to inventory
+                      </span>
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {result.ai_invoice_audit?.map((item, idx) => (
+                        <div
+                          key={idx}
+                          style={{
+                            padding: '10px 14px',
+                            borderRadius: '10px',
+                            background: item.anomalies_flagged?.length ? 'rgba(245, 158, 11, 0.06)' : 'rgba(255, 255, 255, 0.02)',
+                            border: item.anomalies_flagged?.length ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid var(--border-subtle)',
+                            display: 'flex',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                            flexWrap: 'wrap',
+                            gap: '10px',
+                          }}
+                        >
+                          <div>
+                            <div style={{ fontWeight: '700', fontSize: '0.8rem', color: '#fff' }}>
+                              {item.item} <span style={{ color: 'var(--text-muted)', fontWeight: '500' }}>({item.batch})</span>
+                            </div>
+                            <div style={{ fontSize: '0.72rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                              Purchase: ₹{item.purchase_rate} (Prev: ₹{item.prev_purchase_rate}) • Sale: ₹{item.sale_rate} • MRP: ₹{item.mrp} • Margin: {item.gross_margin_pct}%
+                            </div>
+                          </div>
+
+                          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', alignItems: 'center' }}>
+                            {item.anomalies_flagged?.map((flag, fi) => (
+                              <span
+                                key={fi}
+                                style={{
+                                  fontSize: '0.68rem',
+                                  fontWeight: '700',
+                                  padding: '2px 8px',
+                                  borderRadius: '6px',
+                                  background: 'rgba(239, 68, 68, 0.15)',
+                                  color: '#f87171',
+                                  border: '1px solid rgba(239, 68, 68, 0.3)',
+                                }}
+                              >
+                                {flag}
+                              </span>
+                            ))}
+                            <span
+                              style={{
+                                fontSize: '0.68rem',
+                                fontWeight: '700',
+                                padding: '2px 8px',
+                                borderRadius: '6px',
+                                background: item.pharmacist_status === 'CLEAN_DRAFT' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(245, 158, 11, 0.15)',
+                                color: item.pharmacist_status === 'CLEAN_DRAFT' ? '#34d399' : '#fbbf24',
+                              }}
+                            >
+                              {item.pharmacist_status}
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Architecture Guarantees */}
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {result.architecture_guarantees?.map((g, gi) => (
+                      <span
+                        key={gi}
+                        style={{
+                          fontSize: '0.72rem',
+                          color: '#e2e8f0',
+                          padding: '4px 10px',
+                          borderRadius: '8px',
+                          background: 'rgba(255,255,255,0.03)',
+                          border: '1px solid var(--border-subtle)',
+                        }}
+                      >
+                        ✓ {g}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
+
               {sandboxSlug === 'finsight' && result.summary && (
                 <>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 160px), 1fr))', gap: '12px' }}>

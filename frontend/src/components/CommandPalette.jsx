@@ -23,25 +23,11 @@ export default function CommandPalette({
 
   const actions = [
     {
-      id: 'sandbox-finsight',
-      label: 'Launch FinSight AI Live Sandbox',
-      hint: 'Cash-flow leak detector & 90-day projection chart',
+      id: 'sandbox-batchwise',
+      label: 'Launch BatchWise ERP & FEFO Live Sandbox',
+      hint: 'First-Expiry-First-Out dispensing & AI supplier invoice audits',
       icon: Play,
-      run: () => onOpenSandbox('finsight'),
-    },
-    {
-      id: 'sandbox-paymatch',
-      label: 'Launch PayMatch AI Live Sandbox',
-      hint: 'Gateway vs ledger multi-pass reconciliation',
-      icon: Play,
-      run: () => onOpenSandbox('paymatch'),
-    },
-    {
-      id: 'sandbox-finsim',
-      label: 'Launch FinSim Stress Simulator',
-      hint: 'Macroeconomic shock & runway SVG chart',
-      icon: Play,
-      run: () => onOpenSandbox('finsim'),
+      run: () => onOpenSandbox('batchwise'),
     },
     {
       id: 'jarvis-jd',

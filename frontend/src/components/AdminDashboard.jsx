@@ -376,7 +376,7 @@ export default function AdminDashboard({
                   </div>
                   <div>
                     <label style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', display: 'block', marginBottom: '4px' }}>Interactive Sandbox Slug (optional)</label>
-                    <input type="text" placeholder="finsight | paymatch | finsim" value={projectForm.sandbox_slug} onChange={(e) => setProjectForm({ ...projectForm, sandbox_slug: e.target.value })} className="form-input" />
+                    <input type="text" placeholder="batchwise | custom_slug" value={projectForm.sandbox_slug} onChange={(e) => setProjectForm({ ...projectForm, sandbox_slug: e.target.value })} className="form-input" />
                   </div>
                 </div>
 
@@ -525,9 +525,7 @@ export default function AdminDashboard({
                       {[
                         { label: 'Resume Downloads', val: analytics.counts.resume_download, color: 'var(--cyan)' },
                         { label: 'CV Downloads', val: analytics.counts.cv_download, color: '#38bdf8' },
-                        { label: 'FinSight Runs', val: analytics.counts.sandbox_finsight, color: '#10b981' },
-                        { label: 'PayMatch Runs', val: analytics.counts.sandbox_paymatch, color: '#10b981' },
-                        { label: 'FinSim Runs', val: analytics.counts.sandbox_finsim, color: '#10b981' },
+                        { label: 'BatchWise Runs', val: analytics.counts.sandbox_batchwise || analytics.counts.sandbox_finsight || 0, color: '#10b981' },
                         { label: 'JD Fit Checks', val: analytics.counts.jd_match_run, color: '#c084fc' },
                         { label: 'Jarvis Chats', val: analytics.counts.jarvis_chat, color: '#c084fc' },
                         { label: 'Total Inquiries', val: analytics.inquiries_count, color: '#fbbf24' },
