@@ -146,3 +146,23 @@ class PortfolioSecurityAndSandboxTests(TestCase):
         self.assertEqual(res.status_code, 200)
         self.assertEqual(res.json()["username"], "skiran-ai")
         self.assertIn("repos", res.json())
+
+    def test_batchwise_sandbox_and_resume_cv_downloads(self):
+        bw = self.client.post("/api/sandbox/batchwise/", data="{}", content_type="application/json")
+        self.assertEqual(bw.status_code, 200)
+        bw_data = bw.json()
+        self.assertEqual(bw_data["sandbox"], "batchwise")
+        self.assertIn("order_fulfillment", bw_data)
+        self.assertGreaterEqual(len(bw_data["quarantined_expired_batches"]), 1)
+
+        resume_res = self.client.get("/api/resume/download/")
+        self.assertEqual(resume_res.status_code, 200)
+        self.assertEqual(resume_res["Content-Type"], "application/pdf")
+
+        cv_res = self.client.get("/api/cv/download/")
+        self.assertEqual(cv_res.status_code, 200)
+        self.assertEqual(cv_res["Content-Type"], "application/pdf")
+
+        prof = self.client.get("/api/profile/")
+        self.assertEqual(prof.status_code, 200)
+        self.assertGreaterEqual(len(prof.json()["profile"].get("certifications", [])), 2)

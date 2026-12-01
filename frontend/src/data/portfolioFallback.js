@@ -48,8 +48,8 @@ export const FALLBACK_PROFILE = {
         "Python 3, Django, Django REST Framework (DRF), PostgreSQL/SQLite, Auth & API Security, Full-Stack Deployment.",
     },
     {
-      degree: "B.Sc Computer Science",
-      institution: "KMM College",
+      degree: "Bachelor of Science (B.Sc), Computer Science",
+      institution: "KMM College of Arts and Science (Mahatma Gandhi University)",
       location: "Thrikkakara, Ernakulam, Kerala",
       period: "Coursework Completed (2023 – 2026)",
       tier: "primary",
@@ -71,6 +71,22 @@ export const FALLBACK_PROFILE = {
       period: "Completed",
       tier: "secondary",
       highlight: "Secondary schooling with focus on Science & Mathematics.",
+    },
+  ],
+  certifications: [
+    {
+      title: "Certificate of Appreciation — ICISML 2026",
+      event: "International Conference on Intelligent System and Machine Learning",
+      institution: "St. Paul's College, Kalamassery",
+      date: "18–19 February 2026",
+      topic: "V2X Connected Vehicles",
+    },
+    {
+      title: "Certificate of Participation — International Conference on Empowering Sustainable Futures",
+      event: "International Conference on Empowering Sustainable Futures",
+      institution: "Rajagiri Viswajyothi College of Arts and Applied Sciences, Vengoor, Perumbavoor",
+      date: "11 March 2026",
+      topic: "AI-Powered Space Energy, Drone Logistics and Satellite Intelligence for a Sustainable and Resilient India",
     },
   ],
   skill_matrix: [
@@ -212,7 +228,7 @@ export const FALLBACK_PROJECTS = [
     technologies: ["Python", "Django", "Django REST Framework", "PostgreSQL", "React 19", "Tailwind CSS", "Docker", "Nginx", "Hybrid LLM"],
     github_url: "https://github.com/skiran-ai/batchwise",
     has_exact_repo: true,
-    live_url: "https://github.com/skiran-ai/batchwise",
+    live_url: "https://batchwise-three.vercel.app",
     featured: true,
   },
 ];

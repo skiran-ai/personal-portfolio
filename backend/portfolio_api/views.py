@@ -522,20 +522,25 @@ def download_cv(request):
 
 def _render_ats_text(is_cv: bool = False) -> str:
     header = "CURRICULUM VITAE (CV)\n" if is_cv else ""
+    certs = "\n".join(
+        f"- {c['title']} ({c['institution']}, {c['date']}). Topic: {c['topic']}."
+        for c in PROFILE_INFO.get('certifications', [])
+    )
     return (
         f"{header}SURYAKIRAN P J\n"
-        f"{PROFILE_INFO['role']}\n"
+        "Python / Django Full Stack Developer (AI Integration)\n"
         f"{PROFILE_INFO['location']} | {PROFILE_INFO['email']} | {PROFILE_INFO['phone']}\n"
         f"LinkedIn: {PROFILE_INFO['socials']['linkedin']} | GitHub: {PROFILE_INFO['socials']['github']}\n"
         f"Portfolio: {PROFILE_INFO['portfolio']}\n\n"
         "PROJECTS\n"
-        "1. BatchWise — Precision Multi-Tenant Pharmacy ERP & FEFO POS (Python, Django DRF, PostgreSQL, React 19, Docker)\n"
-        "   • Architected a multi-tenant pharmacy SaaS platform enforcing First-Expiry-First-Out (FEFO) dispensing.\n"
-        "   • Implemented PostgreSQL row-level locking (select_for_update) inside atomic transactions to block race conditions.\n"
-        "   • Integrated hybrid AI distributor invoice OCR with automated supplier rate-hike (>=10%) and MRP anomaly audits.\n"
-        "   • Saves ₹1.5L–₹3.0L+/year in expired medicine waste with 90-day clearance discounts and Supplier Return Debit Notes.\n"
-        "   • Direct-to-store merchant UPI QR settlement (0% MDR) and thermal receipt printer.\n"
-        "   • Code: https://github.com/skiran-ai/batchwise\n\n"
+        "1. BatchWise — Multi-Tenant Pharmacy ERP and FEFO POS Platform (Python, Django, DRF, PostgreSQL, React, Tailwind CSS, Docker)\n"
+        "   • Designed a multi-tenant pharmacy platform enforcing First-Expiry-First-Out dispensing, 90-day clearance discounts, and supplier return debit-note workflows.\n"
+        "   • Implemented PostgreSQL row-level locking (select_for_update) inside atomic transactions to prevent race conditions; expired batches are blocked at the database layer.\n"
+        "   • Built an LLM vision pipeline (Cloud Vision, Ollama, fallback) converting distributor invoice scans into structured drafts and flagging >=10% rate hikes and MRP violations before pharmacist approval.\n"
+        "   • Developed a React checkout terminal with barcode input, same-salt generic recommendations, dynamic UPI QR payments, and thermal receipt printing.\n"
+        "   • Containerised as a 3-tier Docker Compose stack (PostgreSQL, Django/Gunicorn, Nginx/React) with per-pharmacy tenant isolation and DRF Token Authentication.\n"
+        "   • Source code: https://github.com/skiran-ai/batchwise | Live demo: https://batchwise-three.vercel.app\n\n"
         "EDUCATION\n"
         + "\n".join(f"- {e['degree']} | {e['institution']} ({e['period']})" for e in PROFILE_INFO['education'])
+        + ("\n\nCERTIFICATIONS AND CONFERENCES\n" + certs if certs else "")
     )

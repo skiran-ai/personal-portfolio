@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, MapPin, Cpu, Code2, Server, CheckCircle2 } from 'lucide-react';
+import { GraduationCap, MapPin, Cpu, Code2, Server, CheckCircle2, Award } from 'lucide-react';
 import useScrollReveal from '../hooks/useScrollReveal';
 import { FALLBACK_PROFILE } from '../data/portfolioFallback';
 
@@ -9,6 +9,7 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
   const allEdu = profile?.education || FALLBACK_PROFILE.education;
   const primaryEdu = allEdu.filter((e) => e.tier !== 'secondary');
   const secondaryEdu = allEdu.filter((e) => e.tier === 'secondary');
+  const certifications = profile?.certifications || FALLBACK_PROFILE.certifications || [];
 
   const pillarIcons = [Server, Cpu, Code2];
   const pillarColors = ['var(--cyan)', '#c084fc', '#38bdf8'];
@@ -140,6 +141,7 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
               justifyContent: 'space-between',
               gap: '14px',
               background: 'rgba(13, 19, 34, 0.45)',
+              marginBottom: certifications.length > 0 ? '20px' : '0',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: '700', color: 'var(--text-secondary)' }}>
@@ -151,6 +153,53 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
                 <span key={idx}>
                   <strong style={{ color: '#e2e8f0' }}>{edu.degree}</strong> — {edu.institution} ({edu.location})
                 </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* 4. Certifications & Conferences */}
+        {certifications.length > 0 && (
+          <div
+            className="glass-panel"
+            style={{
+              padding: '22px 24px',
+              background: 'rgba(13, 19, 34, 0.55)',
+              borderColor: 'rgba(0, 242, 254, 0.18)',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', fontWeight: '700', color: '#fff', marginBottom: '14px' }}>
+              <Award size={17} color="var(--cyan)" />
+              <span>Certifications &amp; International Conferences (2026)</span>
+            </div>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                gap: '14px',
+              }}
+            >
+              {certifications.map((cert, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    padding: '14px 16px',
+                    borderRadius: '12px',
+                    background: 'rgba(255, 255, 255, 0.03)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px', flexWrap: 'wrap', marginBottom: '4px' }}>
+                    <span style={{ fontSize: '0.88rem', fontWeight: '700', color: '#e2e8f0' }}>{cert.title}</span>
+                    <span style={{ fontSize: '0.74rem', fontWeight: '600', color: 'var(--cyan)' }}>{cert.date}</span>
+                  </div>
+                  <div style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', marginBottom: '4px' }}>
+                    {cert.institution}
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                    <strong style={{ color: '#cbd5e1' }}>Topic:</strong> {cert.topic}
+                  </div>
+                </div>
               ))}
             </div>
           </div>

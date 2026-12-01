@@ -7,35 +7,35 @@ const FOCUS_PRESETS = {
   balanced: {
     label: 'Balanced Full Stack',
     summary:
-      'AI-Integrated Full Stack & Forward Deployed Engineer building production-ready Python/Django backends, reactive React UIs, and schema-grounded AI systems. Proven through flagship production project BatchWise (https://github.com/skiran-ai/batchwise).',
+      'Full stack developer with hands-on experience in Python, Django REST Framework, PostgreSQL and React. Built and deployed BatchWise (https://batchwise-three.vercel.app), a multi-tenant pharmacy ERP with First-Expiry-First-Out (FEFO) billing, database-level row locking for concurrent checkouts, and an LLM-based supplier invoice ingestion pipeline with human approval before commit.',
     skillsOrder: [
-      'Languages: Python 3.12, JavaScript (ES6+), SQL, HTML5, CSS3',
-      'Backend: Django 6, Django REST Framework (DRF), PostgreSQL Row-Level Locking (select_for_update), DRF TokenAuth',
-      'AI & Ingestion: Hybrid Vision LLM Ingestion, Supplier Rate-Hike & Margin Auditing, Google Gemini API',
-      'Frontend: React 19, Vite, Tailwind CSS v4, Point-of-Sale Counter, Thermal Receipt Printing',
-      'DevOps & Storage: PostgreSQL 18, SQLite, 3-Tier Docker Compose, Nginx Reverse Proxy, Git/GitHub',
+      'Languages: Python, JavaScript (ES6+), SQL, HTML5, CSS3',
+      'Backend: Django, Django REST Framework, REST API design, Token Authentication, PostgreSQL row-level locking (select_for_update), ACID transactions, Middleware',
+      'AI and Data: LLM integration, Google Gemini API (structured JSON output), Ollama, invoice OCR and data extraction, Prompt engineering',
+      'Frontend: React, Vite, Tailwind CSS, Point-of-Sale UI, Barcode scanner input, Thermal receipt printing',
+      'Databases and DevOps: PostgreSQL, SQLite, Docker, Docker Compose, Nginx, Gunicorn, Git, GitHub, Linux, Postman, Vercel, Render',
     ],
   },
   backend: {
     label: 'Backend / Django Focus',
     summary:
-      'Python & Django Backend Engineer focused on normalized relational modeling (PostgreSQL 18), atomic concurrency safety via select_for_update row locking, multi-tenant workspace isolation, and First-Expiry-First-Out (FEFO) dispensing architectures.',
+      'Python & Django Backend Engineer focused on normalized relational modeling (PostgreSQL), atomic concurrency safety via select_for_update row locking, multi-tenant workspace isolation, and First-Expiry-First-Out (FEFO) dispensing architectures.',
     skillsOrder: [
-      'Backend Core: Python 3.12, Django 6, Django REST Framework (DRF), ORM Query Optimization',
-      'Data Integrity: PostgreSQL 18, ACID Transactions, select_for_update Row Locks, Normalization, Indexing',
-      'Security & Tenancy: Multi-Tenant Workspace Isolation, DRF TokenAuth, Role-Gated Permissions, Input Sanitization',
-      'Integrations & DevOps: Hybrid LLM Provider, 3-Tier Docker Compose, Nginx, Django TestCase, Git/GitHub',
+      'Backend Core: Python, Django, Django REST Framework (DRF), REST API design, Middleware, Token Authentication',
+      'Data Integrity: PostgreSQL, SQLite, ACID Transactions, select_for_update Row Locks, Normalization, Indexing',
+      'Security & Tenancy: Multi-Tenant Isolation, Role-Gated Permissions, Input Validation, CORS Scoping',
+      'Integrations & DevOps: Ollama / Cloud Vision LLM Pipeline, Docker, Docker Compose, Nginx, Gunicorn, Render, Vercel, Git/GitHub',
     ],
   },
   ai: {
     label: 'AI Integration Focus',
     summary:
-      'Agentic AI & Full Stack Engineer combining multimodal LLM vision ingestion with deterministic business guardrails — auditing distributor bills for price hikes and MRP violations with human-in-the-loop pharmacist verification.',
+      'Full Stack & AI Integration Engineer building LLM vision pipelines (Cloud Vision, Ollama, fallback) with deterministic Python guardrails — extracting distributor bills into structured JSON drafts while flagging supplier rate hikes (>=10%) and MRP violations prior to human pharmacist approval.',
     skillsOrder: [
-      'AI Systems: Hybrid LLM Vision Ingestion (Cloud Vision / Ollama / Fallback), Structured OCR Extraction',
-      'Audit Agents: Automated Supplier Rate-Hike Detection (>=10%), MRP Margin Violation Checks, Low-Stock Alerts',
-      'Backend Guardrails: Python 3.x, Django DRF, Pharmacist Approval Gates, Immutable Ledger Movements',
-      'Frontend & Data: React 19 POS Terminal, PostgreSQL 18, Dynamic UPI QR (0% MDR), Git/GitHub',
+      'AI and Data: LLM integration, Google Gemini API (structured JSON output), Ollama, Invoice OCR & Data Extraction, Prompt engineering',
+      'Audit Agents: Supplier Rate-Hike Detection (>=10%), MRP Margin Violation Checks, Pharmacist Commit Gates',
+      'Backend Guardrails: Python, Django REST Framework, PostgreSQL select_for_update Row Locks, ACID Transactions',
+      'Frontend & Deploy: React, Vite, Tailwind CSS, Dynamic UPI QR, Thermal Receipt Printing, Vercel, Render, Docker',
     ],
   },
 };
@@ -124,26 +124,31 @@ TECHNICAL SKILLS
 ${preset.skillsOrder.join('\n')}
 
 --------------------------------------------------------------------------------
-FEATURED PRODUCTION PROJECT
+PROJECTS
 --------------------------------------------------------------------------------
-1. BatchWise — Precision Multi-Tenant Pharmacy ERP & FEFO POS Platform
-   • Problem: Eliminates ₹1.5L–₹3L+/year in expired medicine waste and manual distributor-bill entry errors.
-   • FEFO Engine: Enforces First-Expiry-First-Out dispensing, hard-blocking expired batches at the PostgreSQL layer.
-   • Concurrency Safety: Employs PostgreSQL row-level locks (select_for_update) inside atomic transactions to eliminate checkout race conditions.
-   • AI Bill Ingestion: Hybrid Vision LLM pipeline audits distributor bills, flagging supplier rate hikes (>=10%) and MRP violations with human-in-the-loop review.
-   • Direct Settlement: Dynamically generates store UPI QR codes (0% MDR) settling directly into store bank accounts.
-   • Production Stack: Python 3.12, Django 6, DRF, PostgreSQL 18, React 19, Tailwind CSS v4, Docker Compose, Nginx.
-   • Repository: https://github.com/skiran-ai/batchwise | Live Portfolio Sandbox Included
+BatchWise — Multi-Tenant Pharmacy ERP and FEFO POS Platform | Python, Django, DRF, PostgreSQL, React, Tailwind CSS, Docker
+Source code: https://github.com/skiran-ai/batchwise | Live demo: https://batchwise-three.vercel.app
+• Designed a multi-tenant pharmacy platform enforcing First-Expiry-First-Out dispensing, 90-day clearance discounts and supplier return debit-note workflows to reduce expired-stock losses.
+• Implemented PostgreSQL row-level locking (select_for_update) inside atomic transactions to prevent race conditions during simultaneous checkouts; expired batches are blocked at the database layer.
+• Built an LLM vision pipeline (Cloud Vision, Ollama, fallback) converting distributor invoice scans into structured drafts and flagging supplier rate hikes of 10% or more and MRP margin violations before pharmacist approval.
+• Developed a React checkout terminal with barcode input, same-salt generic recommendations for out-of-stock items, dynamic UPI QR payments and thermal receipt printing.
+• Containerised the app as a 3-tier Docker Compose stack (PostgreSQL, Django with Gunicorn, Nginx with React) with per-pharmacy tenant isolation and DRF Token Authentication.
 
 --------------------------------------------------------------------------------
-EDUCATION & TRAINING
+EDUCATION
 --------------------------------------------------------------------------------
-Python Django Full Stack Development (6-Month Intensive Program)
-Avodha, Vyttila, Ernakulam, Kerala | Month 5 of 6 Completed
+Python Django Full Stack Development (6-Month Intensive)
+Avodha, Vyttila, Ernakulam (In progress) — Python, Django, DRF, PostgreSQL, REST API design, Token Authentication, deployment
 
 Bachelor of Science (B.Sc), Computer Science
-KMM College, Thrikkakara, Ernakulam, Kerala | Coursework Completed (2023 – 2026)
-${isCv ? '\nHigher Secondary (HSS) — Sahodaran Memorial HSS, Cherai\nSSLC — Rama Varma Union High School, Cherai\n' : ''}================================================================================`;
+KMM College of Arts and Science, Thrikkakara, Ernakulam (Mahatma Gandhi University), 2023 – 2026 — Data Structures and Algorithms, OOP, Database Systems, Software Engineering, Computer Networks
+${isCv ? '\nHigher Secondary Education (HSS), Computer Science — Sahodaran Memorial HSS, Cherai\nSecondary School Leaving Certificate (SSLC) — Rama Varma Union High School, Cherai\n' : ''}
+--------------------------------------------------------------------------------
+CERTIFICATIONS AND CONFERENCES
+--------------------------------------------------------------------------------
+• Certificate of Appreciation, International Conference on Intelligent System and Machine Learning (ICISML 2026), St. Paul's College, Kalamassery, 18-19 February 2026. Topic: V2X Connected Vehicles.
+• Certificate of Participation, International Conference on Empowering Sustainable Futures, Rajagiri Viswajyothi College of Arts and Applied Sciences, Vengoor, Perumbavoor, 11 March 2026. Topic: AI-Powered Space Energy, Drone Logistics and Satellite Intelligence for a Sustainable and Resilient India.
+================================================================================`;
   };
 
   const activeText = buildTailoredText(activeDoc === 'cv');
@@ -351,7 +356,8 @@ ${isCv ? '\nHigher Secondary (HSS) — Sahodaran Memorial HSS, Cherai\nSSLC — 
                 </button>
               </div>
               <iframe
-                src={`${getDocUrl(activeDoc)}#toolbar=1&navpanes=0&view=FitH`}
+                key={activeDoc}
+                src={`${getDocUrl(activeDoc)}?v=20261202#toolbar=1&navpanes=0&view=FitH`}
                 title={activeDoc === 'resume' ? 'ATS Resume' : 'Curriculum Vitae'}
                 style={{ width: '100%', height: '100%', minHeight: 'min(60dvh, 560px)', border: 'none', background: '#ffffff' }}
               />
