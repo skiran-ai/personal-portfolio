@@ -134,6 +134,50 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
+    if (prefersReduced || typeof document === 'undefined' || !Element.prototype.animate) {
+      document.documentElement.classList.remove('anim');
+      return undefined;
+    }
+
+    const easing = 'cubic-bezier(0.2, 0.75, 0.2, 1)';
+    const specs = [
+      ['[data-in="nav"]', [{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], 0, 900],
+      ['[data-in="h1-1"]', [{ opacity: 0, transform: 'translateY(105%)' }, { opacity: 1, transform: 'none' }], 250, 1100],
+      ['[data-in="h1-2"]', [{ opacity: 0, transform: 'translateY(105%)' }, { opacity: 1, transform: 'none' }], 370, 1100],
+      ['[data-in="sub"]', [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 620, 900],
+      ['[data-in="actions"]', [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], 740, 900],
+      ['[data-in="card"]', [{ opacity: 0, transform: 'translateY(40px) scale(0.96)' }, { opacity: 1, transform: 'none' }], 880, 1100],
+    ];
+
+    specs.forEach(([sel, keyframes, delay, duration]) => {
+      document.querySelectorAll(sel).forEach((el) => {
+        try {
+          el.animate(keyframes, { delay, duration, easing, fill: 'backwards' });
+        } catch {
+          // Graceful no-op on unsupported browsers
+        }
+      });
+    });
+
+    const rafId = requestAnimationFrame(() => {
+      document.documentElement.classList.remove('anim');
+    });
+    const failsafe = setTimeout(() => {
+      document.documentElement.classList.remove('anim');
+    }, 3000);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(failsafe);
+      document.documentElement.classList.remove('anim');
+    };
+  }, []);
+
+  useEffect(() => {
     let active = true;
     const init = async () => {
       await fetchPortfolioData();
@@ -162,6 +206,9 @@ export default function App() {
       } else if (e.key === 'Escape') {
         setIsPaletteOpen(false);
         setActiveSandboxSlug(null);
+        setIsResumeOpen(false);
+        setIsAdminOpen(false);
+        setIsJarvisOpen(false);
       }
     };
 
@@ -246,7 +293,7 @@ export default function App() {
   };
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+    <div style={{ position: 'relative', minHeight: '100vh', background: 'transparent' }}>
       <ThreeCanvas />
 
       <div style={{ position: 'relative', zIndex: 1 }}>
@@ -290,6 +337,7 @@ export default function App() {
         <Footer
           onOpenResume={() => setIsResumeOpen(true)}
           onOpenCommandPalette={() => setIsPaletteOpen(true)}
+          onOpenSandbox={() => setActiveSandboxSlug('batchwise')}
           apiHealth={apiHealth}
         />
       </div>

@@ -59,10 +59,10 @@ export default function Projects({
             <FolderGit2 size={14} color="var(--cyan)" />
             <span>03 // EXECUTABLE PRODUCTION PROJECT</span>
           </div>
-          <h2 style={{ fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)', fontWeight: '800', color: '#fff', marginBottom: '12px' }}>
-            Production Project &amp; <span className="font-serif-accent" style={{ color: 'var(--cyan)', fontSize: '1.12em' }}>Live Sandbox</span>
+          <h2 style={{ fontSize: 'clamp(1.95rem, 3.6vw, 2.9rem)', fontWeight: '300', color: '#f4f2ff', marginBottom: '12px' }}>
+            Production Project &amp; <span className="font-serif-accent" style={{ color: 'var(--peri-2)', fontSize: '1.16em' }}>Live Sandbox</span>
           </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '650px', margin: '0 auto', fontSize: '0.96rem' }}>
+          <p style={{ color: 'var(--ink-2)', maxWidth: '650px', margin: '0 auto', fontSize: '0.96rem' }}>
             Inspect data-flow pipelines, PostgreSQL row locks (select_for_update), API contracts, and run the live FEFO dispensing simulation directly.
           </p>
         </div>
@@ -79,7 +79,6 @@ export default function Projects({
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: '14px',
-              background: 'rgba(13, 19, 34, 0.6)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
@@ -137,12 +136,13 @@ export default function Projects({
                 style={{
                   padding: '7px 16px',
                   borderRadius: '9999px',
-                  background: selected ? 'var(--cyan)' : 'rgba(255, 255, 255, 0.04)',
-                  color: selected ? '#07090e' : 'var(--text-secondary)',
-                  border: selected ? '1px solid var(--cyan)' : '1px solid var(--border-subtle)',
+                  background: selected ? 'var(--peri)' : 'rgba(170, 150, 255, 0.08)',
+                  color: selected ? '#ffffff' : 'var(--ink-2)',
+                  border: selected ? '1px solid var(--peri-2)' : '1px solid rgba(196, 178, 255, 0.18)',
                   fontSize: '0.82rem',
-                  fontWeight: '600',
+                  fontWeight: '500',
                   cursor: 'pointer',
+                  transition: 'all 0.2s ease',
                 }}
               >
                 {tab.label}
@@ -187,10 +187,10 @@ export default function Projects({
             return (
               <article
                 key={proj.id}
-                className="glass-panel"
+                className="glass-panel glass-panel-interactive"
                 style={{
-                  padding: '26px',
-                  borderRadius: '20px',
+                  padding: '28px',
+                  borderRadius: '16px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -198,21 +198,7 @@ export default function Projects({
               >
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '14px' }}>
-                    <div
-                      style={{
-                        width: '40px',
-                        height: '40px',
-                        borderRadius: '10px',
-                        background: 'rgba(0, 242, 254, 0.1)',
-                        border: '1px solid rgba(0, 242, 254, 0.25)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        color: 'var(--cyan)',
-                      }}
-                    >
-                      <FolderGit2 size={19} />
-                    </div>
+                    <FolderGit2 size={22} strokeWidth={1.35} color="var(--peri-2)" style={{ opacity: 0.9 }} />
 
                     <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                       {proj.sandbox_slug && (
@@ -287,8 +273,8 @@ export default function Projects({
                       style={{
                         padding: '12px',
                         borderRadius: '12px',
-                        background: 'rgba(7, 10, 18, 0.9)',
-                        border: '1px solid rgba(0, 242, 254, 0.25)',
+                        background: 'rgba(16, 10, 52, 0.78)',
+                        border: '1px solid rgba(196, 178, 255, 0.22)',
                         marginBottom: '16px',
                       }}
                     >
@@ -306,11 +292,11 @@ export default function Projects({
                               flex: 1,
                               padding: '5px 8px',
                               borderRadius: '7px',
-                              background: archTab === t.key ? 'rgba(0, 242, 254, 0.16)' : 'rgba(255,255,255,0.03)',
-                              border: archTab === t.key ? '1px solid var(--cyan)' : '1px solid transparent',
-                              color: archTab === t.key ? 'var(--cyan)' : 'var(--text-secondary)',
+                              background: archTab === t.key ? 'rgba(111, 120, 255, 0.22)' : 'rgba(255,255,255,0.04)',
+                              border: archTab === t.key ? '1px solid var(--peri-2)' : '1px solid transparent',
+                              color: archTab === t.key ? '#f4f2ff' : 'var(--ink-2)',
                               fontSize: '0.73rem',
-                              fontWeight: '600',
+                              fontWeight: '500',
                               cursor: 'pointer',
                             }}
                           >

@@ -71,9 +71,9 @@ export default function ProjectSandboxModal({ sandboxSlug, onClose }) {
           maxHeight: '92dvh',
           overflowY: 'auto',
           padding: 'clamp(18px, 3vw, 28px)',
-          background: 'rgba(10, 15, 28, 0.98)',
-          border: '1px solid rgba(0, 242, 254, 0.35)',
-          borderRadius: '22px',
+          background: 'rgba(16, 10, 52, 0.96)',
+          border: '1px solid rgba(196, 178, 255, 0.32)',
+          borderRadius: '20px',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -95,12 +95,12 @@ export default function ProjectSandboxModal({ sandboxSlug, onClose }) {
                 width: '40px',
                 height: '40px',
                 borderRadius: '11px',
-                background: 'rgba(0, 242, 254, 0.12)',
-                border: '1px solid rgba(0, 242, 254, 0.35)',
+                background: 'rgba(111, 120, 255, 0.16)',
+                border: '1px solid rgba(160, 165, 255, 0.35)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: 'var(--cyan)',
+                color: 'var(--peri-2)',
               }}
             >
               <Terminal size={20} />

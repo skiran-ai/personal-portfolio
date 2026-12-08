@@ -4,10 +4,10 @@ import useScrollReveal from '../hooks/useScrollReveal';
 import { FALLBACK_PROFILE } from '../data/portfolioFallback';
 
 const CATEGORY_META = [
-  { icon: Terminal, color: 'var(--cyan)' },
-  { icon: Cpu, color: '#c084fc' },
-  { icon: Globe, color: '#38bdf8' },
-  { icon: Database, color: '#10b981' },
+  { icon: Terminal, color: '#8d94ff' },
+  { icon: Cpu, color: '#c4b5fd' },
+  { icon: Globe, color: '#9b8cff' },
+  { icon: Database, color: '#7cf0bd' },
 ];
 
 export default function Skills({ profile = FALLBACK_PROFILE, onSelectEvidence }) {
@@ -33,14 +33,14 @@ export default function Skills({ profile = FALLBACK_PROFILE, onSelectEvidence })
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: '52px' }}>
-          <div className="section-index-pill" style={{ borderColor: 'rgba(168, 85, 247, 0.28)', color: '#c084fc', background: 'rgba(168, 85, 247, 0.08)' }}>
-            <Layers size={14} color="#c084fc" />
+          <div className="section-index-pill">
+            <Layers size={14} color="var(--peri-2)" />
             <span>02 // EVIDENCE-BACKED COMPETENCIES</span>
           </div>
-          <h2 style={{ fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)', fontWeight: '800', color: '#fff', marginBottom: '12px' }}>
-            Tech Stack &amp; <span className="font-serif-accent" style={{ color: '#c084fc', fontSize: '1.12em' }}>Proof Matrix</span>
+          <h2 style={{ fontSize: 'clamp(1.95rem, 3.6vw, 2.9rem)', fontWeight: '300', color: '#f4f2ff', marginBottom: '12px' }}>
+            Tech Stack &amp; <span className="font-serif-accent" style={{ color: 'var(--peri-2)', fontSize: '1.16em' }}>Proof Matrix</span>
           </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '640px', margin: '0 auto', fontSize: '0.96rem' }}>
+          <p style={{ color: 'var(--ink-2)', maxWidth: '640px', margin: '0 auto', fontSize: '0.96rem' }}>
             Zero arbitrary percentage bars. Every capability below links directly to the system or sandbox where it is implemented.
           </p>
         </div>
@@ -56,24 +56,10 @@ export default function Skills({ profile = FALLBACK_PROFILE, onSelectEvidence })
             const meta = CATEGORY_META[idx % CATEGORY_META.length];
             const Icon = meta.icon;
             return (
-              <div key={cat.category || idx} className="glass-panel" style={{ padding: '24px', borderRadius: '20px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
-                  <div
-                    style={{
-                      width: '40px',
-                      height: '40px',
-                      borderRadius: '11px',
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: `1px solid ${meta.color}`,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      color: meta.color,
-                    }}
-                  >
-                    <Icon size={19} />
-                  </div>
-                  <h3 style={{ fontSize: '1.08rem', fontWeight: '700', color: '#fff' }}>{cat.category}</h3>
+              <div key={cat.category || idx} className="glass-panel glass-panel-interactive" style={{ padding: '24px', borderRadius: '16px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+                  <h3 style={{ fontSize: '1.08rem', fontWeight: '600', color: '#f4f2ff' }}>{cat.category}</h3>
+                  <Icon size={21} strokeWidth={1.35} color={meta.color} style={{ opacity: 0.85, flexShrink: 0 }} />
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -82,28 +68,29 @@ export default function Skills({ profile = FALLBACK_PROFILE, onSelectEvidence })
                       key={sIdx}
                       style={{
                         padding: '12px 14px',
-                        background: 'rgba(255, 255, 255, 0.03)',
+                        background: 'rgba(110, 90, 240, 0.08)',
                         borderRadius: '12px',
-                        border: '1px solid rgba(255, 255, 255, 0.06)',
+                        border: '1px solid rgba(205, 190, 255, 0.12)',
                       }}
                     >
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                        <span style={{ fontSize: '0.92rem', fontWeight: '700', color: '#f8fafc' }}>{skill.name}</span>
+                        <span style={{ fontSize: '0.92rem', fontWeight: '600', color: '#f4f2ff' }}>{skill.name}</span>
                         <span
+                          className="font-mono-tag"
                           style={{
                             fontSize: '0.68rem',
-                            fontWeight: '700',
+                            fontWeight: '500',
                             padding: '2px 8px',
-                            borderRadius: '10px',
-                            background: skill.tier === 'Core' ? 'rgba(0, 242, 254, 0.14)' : 'rgba(148, 163, 184, 0.14)',
-                            color: skill.tier === 'Core' ? 'var(--cyan)' : '#cbd5e1',
+                            borderRadius: '6px',
+                            background: skill.tier === 'Core' ? 'rgba(111, 120, 255, 0.2)' : 'rgba(196, 178, 255, 0.1)',
+                            color: skill.tier === 'Core' ? '#b8bdff' : 'var(--ink-2)',
                           }}
                         >
                           {skill.tier}
                         </span>
                       </div>
 
-                      <p style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: '1.45', marginBottom: '10px' }}>
+                      <p style={{ fontSize: '0.78rem', color: 'var(--ink-2)', lineHeight: '1.45', marginBottom: '10px' }}>
                         {skill.note}
                       </p>
 
@@ -119,12 +106,12 @@ export default function Skills({ profile = FALLBACK_PROFILE, onSelectEvidence })
                               alignItems: 'center',
                               gap: '4px',
                               padding: '3px 9px',
-                              borderRadius: '8px',
-                              background: 'rgba(0, 242, 254, 0.07)',
-                              border: '1px solid rgba(0, 242, 254, 0.22)',
-                              color: 'var(--cyan)',
+                              borderRadius: '7px',
+                              background: 'rgba(141, 148, 255, 0.12)',
+                              border: '1px solid rgba(160, 165, 255, 0.28)',
+                              color: '#b8bdff',
                               fontSize: '0.72rem',
-                              fontWeight: '600',
+                              fontWeight: '500',
                               cursor: 'pointer',
                             }}
                           >

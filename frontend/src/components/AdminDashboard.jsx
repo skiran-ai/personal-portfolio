@@ -247,9 +247,9 @@ export default function AdminDashboard({
           maxHeight: '94dvh',
           overflowY: 'auto',
           padding: 'clamp(16px, 3.5vw, 30px)',
-          background: 'rgba(11, 16, 29, 0.98)',
-          border: '1px solid rgba(0, 242, 254, 0.35)',
-          borderRadius: '22px',
+          background: 'rgba(16, 10, 52, 0.96)',
+          border: '1px solid rgba(196, 178, 255, 0.32)',
+          borderRadius: '20px',
         }}
         onClick={(e) => e.stopPropagation()}
       >

@@ -177,10 +177,10 @@ CERTIFICATIONS AND CONFERENCES
           maxHeight: '94dvh',
           display: 'flex',
           flexDirection: 'column',
-          background: 'rgba(11, 16, 29, 0.98)',
-          borderRadius: 'clamp(16px, 3vw, 24px)',
+          background: 'rgba(16, 10, 52, 0.96)',
+          borderRadius: 'clamp(16px, 3vw, 22px)',
           overflow: 'hidden',
-          border: '1px solid rgba(0, 242, 254, 0.35)',
+          border: '1px solid rgba(196, 178, 255, 0.32)',
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -196,7 +196,7 @@ CERTIFICATIONS AND CONFERENCES
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(0, 242, 254, 0.12)', border: '1px solid rgba(0, 242, 254, 0.3)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--cyan)' }}>
+            <div style={{ width: '40px', height: '40px', borderRadius: '10px', background: 'rgba(111, 120, 255, 0.16)', border: '1px solid rgba(160, 165, 255, 0.32)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--peri-2)' }}>
               <FileText size={21} />
             </div>
             <div>
@@ -223,7 +223,7 @@ CERTIFICATIONS AND CONFERENCES
           style={{
             padding: '10px clamp(14px, 3vw, 22px)',
             borderBottom: '1px solid var(--border-subtle)',
-            background: 'rgba(7, 9, 14, 0.78)',
+            background: 'rgba(13, 8, 48, 0.85)',
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'center',
@@ -244,8 +244,8 @@ CERTIFICATIONS AND CONFERENCES
                   style={{
                     padding: '6px 12px',
                     borderRadius: '7px',
-                    background: activeDoc === d.key ? 'var(--cyan)' : 'transparent',
-                    color: activeDoc === d.key ? '#07090e' : '#cbd5e1',
+                    background: activeDoc === d.key ? 'var(--peri)' : 'transparent',
+                    color: activeDoc === d.key ? '#ffffff' : 'var(--ink-2)',
                     border: 'none',
                     fontWeight: '600',
                     fontSize: '0.8rem',
@@ -267,8 +267,8 @@ CERTIFICATIONS AND CONFERENCES
                   gap: '5px',
                   padding: '6px 11px',
                   borderRadius: '7px',
-                  background: viewMode === 'pdf' ? 'rgba(0, 242, 254, 0.18)' : 'transparent',
-                  color: viewMode === 'pdf' ? 'var(--cyan)' : 'var(--text-secondary)',
+                  background: viewMode === 'pdf' ? 'rgba(111, 120, 255, 0.22)' : 'transparent',
+                  color: viewMode === 'pdf' ? '#ffffff' : 'var(--text-secondary)',
                   border: 'none',
                   fontWeight: '600',
                   fontSize: '0.78rem',
@@ -285,8 +285,8 @@ CERTIFICATIONS AND CONFERENCES
                   gap: '5px',
                   padding: '6px 11px',
                   borderRadius: '7px',
-                  background: viewMode === 'text' ? 'rgba(0, 242, 254, 0.18)' : 'transparent',
-                  color: viewMode === 'text' ? 'var(--cyan)' : 'var(--text-secondary)',
+                  background: viewMode === 'text' ? 'rgba(111, 120, 255, 0.22)' : 'transparent',
+                  color: viewMode === 'text' ? '#ffffff' : 'var(--text-secondary)',
                   border: 'none',
                   fontWeight: '600',
                   fontSize: '0.78rem',
@@ -343,10 +343,10 @@ CERTIFICATIONS AND CONFERENCES
         </div>
 
         {/* Content */}
-        <div style={{ flex: 1, overflowY: 'auto', padding: viewMode === 'pdf' ? '12px' : 'clamp(12px, 3vw, 22px)', background: '#070a12', display: 'flex', flexDirection: 'column' }}>
+        <div style={{ flex: 1, overflowY: 'auto', padding: viewMode === 'pdf' ? '12px' : 'clamp(12px, 3vw, 22px)', background: '#0b0626', display: 'flex', flexDirection: 'column' }}>
           {viewMode === 'pdf' ? (
-            <div style={{ width: '100%', flex: 1, minHeight: 'min(58dvh, 520px)', display: 'flex', flexDirection: 'column', background: '#0b101c', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(255,255,255,0.08)' }}>
-              <div style={{ padding: '8px 14px', background: 'rgba(0, 242, 254, 0.06)', borderBottom: '1px solid rgba(0, 242, 254, 0.15)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            <div style={{ width: '100%', flex: 1, minHeight: 'min(58dvh, 520px)', display: 'flex', flexDirection: 'column', background: '#120a3c', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(196, 178, 255, 0.16)' }}>
+              <div style={{ padding: '8px 14px', background: 'rgba(111, 120, 255, 0.12)', borderBottom: '1px solid rgba(196, 178, 255, 0.16)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
                   <Sparkles size={13} color="var(--cyan)" />
                   Viewing <strong>{getDocFileName(activeDoc)}</strong> (Switch to &quot;Role-Tailored ATS Text&quot; for Backend vs AI focus)

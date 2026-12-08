@@ -111,13 +111,13 @@ export default function Contact({ onOpenJarvis }) {
       >
         <div style={{ textAlign: 'center', marginBottom: '48px' }}>
           <div className="section-index-pill">
-            <Mail size={14} color="var(--cyan)" />
+            <Mail size={14} color="var(--peri-2)" />
             <span>04 // RECRUITER FAST-TRACK &amp; SCHEDULING</span>
           </div>
-          <h2 style={{ fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)', fontWeight: '800', color: '#fff', marginBottom: '12px' }}>
-            Let&apos;s <span className="font-serif-accent" style={{ color: 'var(--cyan)', fontSize: '1.12em' }}>Connect</span>
+          <h2 style={{ fontSize: 'clamp(1.95rem, 3.6vw, 2.9rem)', fontWeight: '300', color: '#f4f2ff', marginBottom: '12px' }}>
+            Let&apos;s <span className="font-serif-accent" style={{ color: 'var(--peri-2)', fontSize: '1.16em' }}>Connect</span>
           </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '620px', margin: '0 auto', fontSize: '0.96rem' }}>
+          <p style={{ color: 'var(--ink-2)', maxWidth: '620px', margin: '0 auto', fontSize: '0.96rem' }}>
             Direct coordinates, WhatsApp &amp; Google Calendar scheduling, plus instant JD Fit checking.
           </p>
         </div>
@@ -134,11 +134,11 @@ export default function Contact({ onOpenJarvis }) {
                 </div>
                 <div style={{ fontSize: '0.86rem', color: '#fff', fontWeight: '600', marginTop: '4px' }}>Immediate</div>
               </div>
-              <div style={{ padding: '12px', borderRadius: '12px', background: 'rgba(0,242,254,0.07)', border: '1px solid rgba(0,242,254,0.22)' }}>
-                <div style={{ fontSize: '0.72rem', color: 'var(--cyan)', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: '700' }}>
+              <div style={{ padding: '12px', borderRadius: '12px', background: 'rgba(111, 120, 255, 0.12)', border: '1px solid rgba(160, 165, 255, 0.25)' }}>
+                <div style={{ fontSize: '0.72rem', color: 'var(--peri-2)', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: '700' }}>
                   <Briefcase size={12} /> TARGET ROLES
                 </div>
-                <div style={{ fontSize: '0.84rem', color: '#fff', fontWeight: '600', marginTop: '4px' }}>Python / Django / AI / FDE</div>
+                <div style={{ fontSize: '0.84rem', color: '#f4f2ff', fontWeight: '600', marginTop: '4px' }}>Python / Django / AI / FDE</div>
               </div>
             </div>
 
@@ -181,7 +181,7 @@ export default function Contact({ onOpenJarvis }) {
             </div>
 
             {/* Instant Interview Slot Scheduler */}
-            <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(0, 242, 254, 0.04)', border: '1px solid rgba(0, 242, 254, 0.2)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div style={{ padding: '14px', borderRadius: '14px', background: 'rgba(111, 120, 255, 0.08)', border: '1px solid rgba(160, 165, 255, 0.22)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ fontSize: '0.8rem', fontWeight: '700', color: 'var(--cyan)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Calendar size={14} /> Instant Interview Slot Builder
               </div>

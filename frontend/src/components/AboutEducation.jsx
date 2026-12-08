@@ -12,7 +12,7 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
   const certifications = profile?.certifications || FALLBACK_PROFILE.certifications || [];
 
   const pillarIcons = [Server, Cpu, Code2];
-  const pillarColors = ['var(--cyan)', '#c084fc', '#38bdf8'];
+  const pillarColors = ['#8d94ff', '#c4b5fd', '#9b8cff'];
 
   return (
     <section id="about" className="section-pad">
@@ -31,10 +31,10 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
             <Cpu size={14} color="var(--cyan)" />
             <span>01 // ENGINEERING APPROACH &amp; CREDENTIALS</span>
           </div>
-          <h2 style={{ fontSize: 'clamp(1.9rem, 3.3vw, 2.75rem)', fontWeight: '800', color: '#fff', marginBottom: '10px' }}>
-            How I <span className="font-serif-accent" style={{ color: 'var(--cyan)', fontSize: '1.12em' }}>Build &amp; Ship</span>
+          <h2 style={{ fontSize: 'clamp(1.95rem, 3.6vw, 2.9rem)', fontWeight: '300', color: '#f4f2ff', marginBottom: '12px' }}>
+            How I <span className="font-serif-accent" style={{ color: 'var(--peri-2)', fontSize: '1.16em' }}>Build &amp; Ship</span>
           </h2>
-          <p style={{ color: 'var(--text-secondary)', maxWidth: '640px', margin: '0 auto', fontSize: '0.96rem' }}>
+          <p style={{ color: 'var(--ink-2)', maxWidth: '640px', margin: '0 auto', fontSize: '0.96rem' }}>
             Focused on verifiable backend systems, schema-safe AI workflows, and real full-stack execution rather than decorative claims.
           </p>
         </div>
@@ -54,26 +54,18 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
             return (
               <div
                 key={pillar.id || idx}
-                className="glass-panel"
-                style={{ padding: '26px', display: 'flex', flexDirection: 'column', gap: '12px' }}
+                className="glass-panel glass-panel-interactive"
+                style={{ padding: '26px', display: 'flex', flexDirection: 'column', gap: '14px' }}
               >
-                <div
-                  style={{
-                    width: '42px',
-                    height: '42px',
-                    borderRadius: '12px',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    border: `1px solid ${color}`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    color,
-                  }}
-                >
-                  <Icon size={20} />
+                {/* Nectarline Bare Line Icon (no heavy tile) */}
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span className="font-mono-tag" style={{ fontSize: '0.72rem', color: 'var(--ink-3)' }}>
+                    0{idx + 1} // PILLAR
+                  </span>
+                  <Icon size={22} strokeWidth={1.35} color={color} style={{ opacity: 0.88 }} />
                 </div>
-                <h3 style={{ fontSize: '1.1rem', fontWeight: '700', color: '#fff' }}>{pillar.title}</h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+                <h3 style={{ fontSize: '1.14rem', fontWeight: '500', color: '#f4f2ff' }}>{pillar.title}</h3>
+                <p style={{ fontSize: '0.88rem', color: 'var(--ink-2)', lineHeight: '1.58' }}>
                   {pillar.summary}
                 </p>
               </div>
@@ -93,13 +85,13 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
           {primaryEdu.map((edu, idx) => (
             <div
               key={idx}
-              className="glass-panel"
+              className="glass-panel glass-panel-interactive"
               style={{
                 padding: '26px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                borderColor: idx === 0 ? 'rgba(0, 242, 254, 0.25)' : 'var(--border-subtle)',
+                borderColor: idx === 0 ? 'rgba(160, 145, 255, 0.28)' : 'var(--border-subtle)',
               }}
             >
               <div>
@@ -129,7 +121,7 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
           ))}
         </div>
 
-        {/* 3. Compact Secondary Schooling Strip (No oversized cards for SSLC/HSS) */}
+        {/* 3. Compact Secondary Schooling Strip */}
         {secondaryEdu.length > 0 && (
           <div
             className="glass-panel"
@@ -140,18 +132,17 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: '14px',
-              background: 'rgba(13, 19, 34, 0.45)',
               marginBottom: certifications.length > 0 ? '20px' : '0',
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: '700', color: 'var(--text-secondary)' }}>
-              <GraduationCap size={16} color="var(--text-muted)" />
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: '600', color: 'var(--ink-2)' }}>
+              <GraduationCap size={17} strokeWidth={1.4} color="var(--peri-2)" />
               <span>Earlier Schooling:</span>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px', fontSize: '0.82rem', color: 'var(--ink-2)' }}>
               {secondaryEdu.map((edu, idx) => (
                 <span key={idx}>
-                  <strong style={{ color: '#e2e8f0' }}>{edu.degree}</strong> — {edu.institution} ({edu.location})
+                  <strong style={{ color: '#f4f2ff' }}>{edu.degree}</strong> — {edu.institution} ({edu.location})
                 </span>
               ))}
             </div>
@@ -164,8 +155,7 @@ export default function AboutEducation({ profile = FALLBACK_PROFILE }) {
             className="glass-panel"
             style={{
               padding: '22px 24px',
-              background: 'rgba(13, 19, 34, 0.55)',
-              borderColor: 'rgba(0, 242, 254, 0.18)',
+              borderColor: 'rgba(160, 145, 255, 0.22)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', fontWeight: '700', color: '#fff', marginBottom: '14px' }}>
