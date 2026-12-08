@@ -17,8 +17,8 @@
   --peri: #6f78ff;
   --peri-2: #8d94ff;
   --line: rgba(196, 178, 255, 0.15);
-  --glass: linear-gradient(160deg, rgba(110, 90, 240, 0.14), rgba(60, 40, 150, 0.08));
-  --glass-hi: linear-gradient(160deg, rgba(120, 100, 255, 0.2), rgba(70, 50, 170, 0.14));
+  --glass: linear-gradient(160deg, rgba(64, 46, 168, 0.28), rgba(26, 16, 86, 0.38));
+  --glass-hi: linear-gradient(160deg, rgba(96, 76, 220, 0.34), rgba(44, 28, 128, 0.44));
 
   /* Unified Semantic Mapping for All Portfolio Components */
   --bg-primary: #0d0830;

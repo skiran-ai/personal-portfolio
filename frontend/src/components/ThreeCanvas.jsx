@@ -24,7 +24,7 @@ const smoothstep = (edge0, edge1, x) => {
 const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 const DESKTOP_POSES = [
-  { id: 'hero', x: 0.02, y: 0.16, s: 0.72, yaw: 0.18, pitch: -0.92, roll: 0.05 },
+  { id: 'hero', x: 0.16, y: 0.06, s: 0.62, yaw: 0.22, pitch: -0.92, roll: 0.05 },
   { id: 'about', x: -0.66, y: -0.6, s: 0.42, yaw: 0.5, pitch: 0.2, roll: -0.1 },
   { id: 'skills', x: 0.5, y: -0.5, s: 0.46, yaw: -0.35, pitch: 0.32, roll: 0.1 },
   { id: 'projects', x: 0.4, y: -0.78, s: 0.5, yaw: 0.55, pitch: -0.05, roll: 0.08 },
@@ -33,7 +33,7 @@ const DESKTOP_POSES = [
 ];
 
 const PHONE_OVERRIDES = {
-  hero: { x: 0.34, y: 0.54, s: 0.34 },
+  hero: { x: 0.38, y: -0.74, s: 0.34 },
   about: { x: 0.42, y: -0.72, s: 0.3 },
   skills: { x: -0.35, y: -0.74, s: 0.3 },
   projects: { x: 0.38, y: -0.74, s: 0.3 },
